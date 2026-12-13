@@ -118,7 +118,7 @@ if (existsSync(assetsDir)) {
     // Check titles in bundle
     const expectedTitles = [
       'Aina (あいな)', 'Cerdas', 'Lumis', 'Propylon Gateway',
-      'SSO BPS Mempawah (rIDM)', 'FlashLearn', 'Dokter-V (Sikendis)'
+      'Enterprise Central SSO (rIDM)', 'FlashLearn', 'Dokter-V (Sikendis)'
     ];
     for (const title of expectedTitles) {
       assert(content.includes(title), `Bundle contains uncorrupted title: "${title}"`);

@@ -102,16 +102,18 @@
           <ArrowUpRight class="h-3.5 w-3.5" />
         </a>
       {/if}
-      <a
-        href={project.repoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 rounded-lg border border-neutral-800 bg-neutral-950 p-2 text-xs font-mono text-neutral-300 hover:border-neutral-700 hover:text-white transition-colors min-h-[44px] min-w-[44px]"
-        title="GitHub Repository"
-        aria-label="GitHub Repository"
-      >
-        <Github class="h-3.5 w-3.5" />
-      </a>
+      {#if project.repoUrl}
+        <a
+          href={project.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 rounded-lg border border-neutral-800 bg-neutral-950 p-2 text-xs font-mono text-neutral-300 hover:border-neutral-700 hover:text-white transition-colors min-h-[44px] min-w-[44px]"
+          title="GitHub Repository"
+          aria-label="GitHub Repository"
+        >
+          <Github class="h-3.5 w-3.5" />
+        </a>
+      {/if}
     </div>
   </div>
 </div>

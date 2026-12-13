@@ -13,8 +13,6 @@ export const projects: ProjectItem[] = [
     category: 'ai',
     priority: 1,
     featured: true,
-    repoUrl: 'https://github.com/ipds6104/aina',
-    liveUrl: 'https://ipds6104.github.io/aina/',
     techStack: ['Rust 2024', 'Whatsmeow', 'Google AGY CLI', 'SQLite FTS5', 'Docker'],
     businessImpact: {
       id: 'Menghilangkan rekap manual ratusan data & pembuatan laporan PDF berjam-jam — tim cukup chat di WhatsApp, hasil Google Sheet 7 tab & dokumen formal jadi dalam hitungan menit.',
@@ -22,10 +20,10 @@ export const projects: ProjectItem[] = [
     },
     screenshots: [
       {
-        src: '/screenshots/aina-sbr-monitoring.jpg',
+        src: '/screenshots/aina-sheet-monitoring.jpg',
         caption: {
-          id: 'Monitoring otomatis progres 1.226 kasus ke Google Sheet & laporan ringkas di grup WhatsApp (07:09 WIB)',
-          en: 'Automated monitoring of 1,226 cases synced to Google Sheets & posted to WhatsApp group'
+          id: 'Monitoring otomatis progres 1.226 data ke Google Sheet & laporan ringkas di grup WhatsApp (data pribadi disamarkan)',
+          en: 'Automated monitoring of 1,226 records synced to Google Sheets & posted to WhatsApp group (PII redacted)'
         }
       },
       {
@@ -36,31 +34,24 @@ export const projects: ProjectItem[] = [
         }
       },
       {
-        src: '/screenshots/aina-sakernas-7tab.jpg',
+        src: '/screenshots/aina-sheet-7tab.jpg',
         caption: {
-          id: 'Otomasi pengolahan 9 indikator menjadi 7 tab spreadsheet dengan laporan progres berkala',
-          en: 'Automated compilation of 9 statistical indicators into a 7-tab spreadsheet with progress heartbeats'
+          id: 'Otomasi pengolahan 9 indikator ketenagakerjaan menjadi 7 tab spreadsheet dengan laporan progres berkala',
+          en: 'Automated compilation of 9 labor indicators into a 7-tab spreadsheet with progress heartbeats'
         }
       },
       {
         src: '/screenshots/aina-typst-pdf.jpg',
         caption: {
-          id: 'Hasil PDF formal terkompilasi otomatis via Typst lengkap dengan kop resmi, notulensi Q&A, dan dokumentasi foto',
-          en: 'Formal PDF report compiled automatically via Typst with official header, Q&A notes, and photo documentation'
+          id: 'Hasil PDF formal terkompilasi otomatis via Typst lengkap dengan notulensi Q&A dan dokumentasi kegiatan',
+          en: 'Formal PDF report compiled automatically via Typst with Q&A notes and activity documentation'
         }
       },
       {
-        src: '/screenshots/aina-mitra-wa.jpg',
+        src: '/screenshots/aina-partner-wa.jpg',
         caption: {
-          id: 'Asisten komunikasi sopan mengundang dan mengonfirmasi mitra terpilih langsung di WhatsApp',
-          en: 'Polite autonomous assistant contacting and confirming selected partners directly on WhatsApp'
-        }
-      },
-      {
-        src: '/screenshots/aina-deck-cover.png',
-        caption: {
-          id: 'Presentasi arsitektur Aina melayani 167 personel tanpa instalasi aplikasi tambahan',
-          en: 'Aina architecture showcase serving 167 staff directly in WhatsApp with zero extra apps'
+          id: 'Asisten komunikasi sopan mengundang dan mengonfirmasi jadwal peserta terpilih langsung di WhatsApp',
+          en: 'Polite autonomous assistant contacting and confirming selected participants directly on WhatsApp'
         }
       }
     ],
@@ -286,7 +277,7 @@ export const projects: ProjectItem[] = [
   {
     id: 'ridm',
     slug: 'ridm-sso',
-    title: 'SSO BPS Mempawah (rIDM)',
+    title: 'Enterprise Central SSO (rIDM)',
     iconKey: 'key',
     subtitle: {
       id: 'Central Identity Provider (IdP) terpadu berbasis Rust dengan native SAML 2.0 dan OpenID Connect (40-60MB RAM).',
@@ -295,7 +286,6 @@ export const projects: ProjectItem[] = [
     category: 'enterprise',
     priority: 5,
     featured: false,
-    repoUrl: 'https://github.com/ipds6104/auth',
     liveUrl: 'https://auth.dvlpid.my.id',
     techStack: ['Rust', 'SAML 2.0', 'OIDC', 'Argon2id', 'Bcrypt Migration', 'SQLite'],
     businessImpact: {
@@ -306,8 +296,8 @@ export const projects: ProjectItem[] = [
       {
         src: '/screenshots/propylon-console.png',
         caption: {
-          id: 'Integrasi aktif rIDM SSO (auth.dvlpid.my.id/t/bps) melindungi akses aplikasi enterprise via SAML 2.0',
-          en: 'Active rIDM SSO (auth.dvlpid.my.id/t/bps) protecting enterprise applications via SAML 2.0'
+          id: 'Integrasi aktif rIDM SSO melindungi akses aplikasi enterprise via protokol SAML 2.0 & OIDC',
+          en: 'Active rIDM SSO protecting enterprise applications via SAML 2.0 & OIDC'
         }
       }
     ],
@@ -319,29 +309,29 @@ export const projects: ProjectItem[] = [
     highlights: {
       id: [
         'Footprint Memori Minimal: konsumsi RAM hanya 40–60 MB, menggantikan Keycloak berbasis JVM yang memakan 1.5GB RAM.',
-        'Dukungan Protokol Ganda: SAML 2.0 untuk aplikasi instansi kementerian, dan OIDC untuk aplikasi modern Svelte, Vue, Laravel, Go, dan Rust.',
-        'Migrasi Password Tanpa Reset: mengimpor 37 akun pengguna dengan hash bcrypt asli, otomatis ditingkatkan ke Argon2id saat login pertama.',
-        'Atribut Pegawai BPS: injeksi NIP 18 digit dan NIP 9 digit langsung ke klaim ID Token & UserInfo.'
+        'Dukungan Protokol Ganda: SAML 2.0 untuk aplikasi instansi enterprise, dan OIDC untuk aplikasi modern Svelte, Vue, Laravel, Go, dan Rust.',
+        'Migrasi Password Tanpa Reset: mengimpor akun pengguna dengan hash bcrypt asli, otomatis ditingkatkan ke Argon2id saat login pertama.',
+        'Klaim Atribut Organisasi: injeksi ID pegawai (18 digit dan 9 digit) langsung ke klaim ID Token & UserInfo.'
       ],
       en: [
         'Minimal Footprint: operates at only 40–60 MB RAM, replacing bloated 1.5GB JVM Keycloak instances.',
-        'Dual-Protocol Support: SAML 2.0 for ministerial enterprise systems and OIDC for modern Svelte, Vue, Laravel, Go, and Rust apps.',
+        'Dual-Protocol Support: SAML 2.0 for enterprise systems and OIDC for modern Svelte, Vue, Laravel, Go, and Rust apps.',
         'Seamless Password Migration: preserved legacy bcrypt hashes during bulk import, automatically upgraded to Argon2id upon first login.',
-        'BPS Employee Attributes: custom NIP 18-digit and 9-digit attributes injected directly into ID Tokens and UserInfo claims.'
+        'Custom Organization Claims: employee identifiers injected directly into ID Tokens and UserInfo claims.'
       ]
     },
     problemStatement: {
-      id: 'Server SSO enterprise konvensional (Keycloak) membutuhkan spesifikasi server yang sangat tinggi (1GB - 2GB RAM) dan startup lambat, tidak efisien untuk infrastruktur kantor satker daerah.',
+      id: 'Server SSO enterprise konvensional (Keycloak) membutuhkan spesifikasi server yang sangat tinggi (1GB - 2GB RAM) dan startup lambat, tidak efisien untuk infrastruktur kantor cabang/regional.',
       en: 'Conventional enterprise SSO servers (Keycloak) demand high compute specs (1GB - 2GB RAM) with slow startup, making them inefficient for regional branch server infrastructures.'
     },
     architectureSolution: {
-      id: 'Deploy Central IdP berbasis Rust (rIDM) di auth.dvlpid.my.id dengan multi-tenant isolation (tenant bps), auto-rehash password ke Argon2id, dan endpoint SAML/OIDC standar.',
+      id: 'Deploy Central IdP berbasis Rust (rIDM) di auth.dvlpid.my.id dengan multi-tenant isolation, auto-rehash password ke Argon2id, dan endpoint SAML/OIDC standar.',
       en: 'Deploying a Rust-based Central IdP (rIDM) at auth.dvlpid.my.id featuring multi-tenant isolation, automated Argon2id re-hashing, and compliant SAML/OIDC endpoints.'
     },
     architectureFlow: [
-      { step: '01 Login', title: 'Centralized Login Portal', detail: 'Pengguna mengakses https://auth.dvlpid.my.id/login/ dengan akun pegawai BPS.' },
+      { step: '01 Login', title: 'Centralized Login Portal', detail: 'Pengguna mengakses portal SSO terpusat dengan akun terverifikasi.' },
       { step: '02 Rehash', title: 'Argon2id Auto-Upgrade', detail: 'Verifikasi hash bcrypt lama dan otomatis meng-upgrade hash password ke Argon2id.' },
-      { step: '03 Token', title: 'SAML/OIDC Token Signing', detail: 'Penerbitan assertion XML SAML 2.0 atau JWT OIDC dengan klaim NIP pegawai.' },
+      { step: '03 Token', title: 'SAML/OIDC Token Signing', detail: 'Penerbitan assertion XML SAML 2.0 atau JWT OIDC dengan klaim identitas pegawai.' },
       { step: '04 Handshake', title: 'Seamless App Ingress', detail: 'Aplikasi klien (Lumis, Dokter-V, Sikendis) menerima identitas user terverifikasi.' }
     ]
   },
@@ -412,8 +402,8 @@ export const projects: ProjectItem[] = [
     title: 'Dokter-V (Sikendis)',
     iconKey: 'file-spreadsheet',
     subtitle: {
-      id: 'Platform tata kelola penugasan, perjalanan dinas, kepatuhan batas honor SBM 2026, dan Laporan Perjalanan Dinas AI.',
-      en: 'Financial and field assignment governance framework with SBM 2026 honor limits validation and AI report generator.'
+      id: 'Platform tata kelola penugasan, perjalanan dinas, kepatuhan pagu honor, dan Laporan Perjalanan Dinas AI.',
+      en: 'Financial and field assignment governance framework with honor limits validation and AI report generator.'
     },
     category: 'enterprise',
     priority: 7,
@@ -436,35 +426,35 @@ export const projects: ProjectItem[] = [
     ],
     metrics: [
       { label: 'SLA Deploy', value: '<10 Menit', description: 'Automated CI/CD zero-downtime deployment' },
-      { label: 'Compliance', value: 'SBM 2026', description: 'Automated PMK honor ceiling enforcement' },
+      { label: 'Compliance', value: 'Rule-Checked', description: 'Automated honor ceiling enforcement' },
       { label: 'Documentation', value: 'arc42', description: 'Enterprise architecture in 12 modular sections' }
     ],
     highlights: {
       id: [
         'Anti-Schedule Collision: otomatis mendeteksi dan mencegah penugasan ganda pegawai di tanggal pelaksanaan yang sama.',
-        'Kepatuhan Batas Honor SBM 2026: validasi kumulatif batas honor bulanan mitra survei sesuai regulasi PMK Kemenkeu.',
-        'Konsolidasi Kontrak Bulanan: penggabungan otomatis beberapa penugasan survei dalam 1 bulan ke dalam 1 kontrak SPK & BAST terpadu.',
-        'LPD AI (Laporan Perjalanan Dinas AI): mentransformasikan catatan lapangan dan foto dokumentasi menjadi draf laporan dinas formal baku (PUEBI).'
+        'Kepatuhan Batas Honor Resmi: validasi kumulatif batas honor bulanan mitra lapangan sesuai regulasi anggaran yang berlaku.',
+        'Konsolidasi Kontrak Bulanan: penggabungan otomatis beberapa penugasan dalam 1 bulan ke dalam 1 kontrak SPK & BAST terpadu.',
+        'LPD AI (Laporan Perjalanan Dinas AI): mentransformasikan catatan lapangan dan foto dokumentasi menjadi draf laporan dinas formal baku.'
       ],
       en: [
         'Anti-Schedule Collision: automatically prevents overlapping field assignments for employees on identical dates.',
-        'SBM 2026 Honor Ceilings: enforces cumulative monthly remuneration caps for external enumerators according to PMK regulations.',
-        'Monthly Contract Consolidation: combines multiple survey assignments within a single month into unified SPK & BAST documents.',
-        'LPD AI Report Generator: transforms raw field notes and photographic evidence into formal governmental trip reports (PUEBI).'
+        'Statutory Honor Ceilings: enforces cumulative monthly remuneration caps for field partners according to budget regulations.',
+        'Monthly Contract Consolidation: combines multiple assignments within a single month into unified SPK & BAST documents.',
+        'LPD AI Report Generator: transforms raw field notes and photographic evidence into formal trip reports.'
       ]
     },
     problemStatement: {
-      id: 'Pengelolaan administrasi penugasan perjalanan dinas dan pembayaran honor mitra di satker daerah rawan bentrok jadwal, risiko pelanggaran pagu SBM Kemenkeu, dan proses verifikasi berkas berulang yang lambat.',
-      en: 'Managing field assignments and enumerator remuneration in regional offices suffers from schedule collisions, compliance violations against ministerial ceilings, and cumbersome paper verifications.'
+      id: 'Pengelolaan administrasi penugasan perjalanan dinas dan pembayaran honor mitra rawan bentrok jadwal, risiko pelanggaran pagu anggaran, dan proses verifikasi berkas berulang yang lambat.',
+      en: 'Managing field assignments and partner remuneration suffers from schedule collisions, budget ceiling compliance risks, and cumbersome paper verifications.'
     },
     architectureSolution: {
-      id: 'Sistem tata kelola keuangan berkinerja tinggi berbasis PHP 8.4 FrankenPHP Octane, Redis queue, database MySQL sikendis, terdokumentasi lengkap dalam arsitektur enterprise arc42, dan terintegrasi notifikasi WhatsApp pimpinan via Aina.',
+      id: 'Sistem tata kelola keuangan berkinerja tinggi berbasis PHP 8.4 FrankenPHP Octane, Redis queue, database MySQL, terdokumentasi lengkap dalam arsitektur enterprise arc42, dan terintegrasi notifikasi WhatsApp pimpinan via Aina.',
       en: 'High-performance governance engine built on PHP 8.4 FrankenPHP Octane, Redis queues, MySQL database, enterprise arc42 documentation, and mobile WhatsApp approvals via Aina.'
     },
     architectureFlow: [
       { step: '01 Penugasan', title: 'Surat Tugas & Collision Check', detail: 'Penerbitan surat tugas resmi dengan validasi bentrok tanggal otomatis.' },
-      { step: '02 Validasi', title: 'SBM 2026 Honor Ceiling', detail: 'Pengecekan kumulatif batas honor bulanan mitra sebelum SPK diterbitkan.' },
-      { step: '03 LPD AI', title: 'Automated Trip Report', detail: 'AI mengolah foto & ringkasan lapangan menjadi laporan dinas formal PUEBI.' },
+      { step: '02 Validasi', title: 'Honor Ceiling Check', detail: 'Pengecekan kumulatif batas honor bulanan mitra sebelum SPK diterbitkan.' },
+      { step: '03 LPD AI', title: 'Automated Trip Report', detail: 'AI mengolah foto & ringkasan lapangan menjadi laporan dinas formal.' },
       { step: '04 Approval', title: 'WhatsApp Mobile Approval', detail: 'Pimpinan menerima notifikasi ringkas dan menyetujui berkas langsung dari WhatsApp.' }
     ]
   },

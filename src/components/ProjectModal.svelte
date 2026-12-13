@@ -186,16 +186,18 @@
               <ArrowUpRight class="h-3.5 w-3.5" />
             </a>
           {/if}
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-mono font-medium text-neutral-200 hover:text-white hover:border-neutral-600 transition-colors min-h-[44px]"
-          >
-            <Github class="h-3.5 w-3.5" />
-            <span>GitHub Repository</span>
-            <ArrowUpRight class="h-3 w-3 text-neutral-400" />
-          </a>
+          {#if project.repoUrl}
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-700 bg-neutral-800 px-4 py-2 text-xs font-mono font-medium text-neutral-200 hover:text-white hover:border-neutral-600 transition-colors min-h-[44px]"
+            >
+              <Github class="h-3.5 w-3.5" />
+              <span>GitHub Repository</span>
+              <ArrowUpRight class="h-3 w-3 text-neutral-400" />
+            </a>
+          {/if}
         </div>
 
         <button

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * scripts/capture-screenshots.mjs
- * Safe, anti-freeze headless Chrome screenshot harvester + curator for ihkaru.github.io.
- * Uses async spawn + strict per-capture timeouts + isolated temp profiles so PRoot never hangs.
+ * Safe, anti-freeze headless Chrome screenshot harvester for public web endpoints.
+ * Uses async spawn + strict per-capture timeouts + isolated temp profiles.
  */
 
 import http from 'node:http';
@@ -16,17 +16,6 @@ const ROOT_DIR = path.resolve(path.dirname(__filename), '..');
 const OUT_DIR = path.join(ROOT_DIR, 'public', 'screenshots');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
-
-function copyAsset(src, destName) {
-  const dest = path.join(OUT_DIR, destName);
-  if (!fs.existsSync(src)) {
-    console.warn(`SKIP missing asset: ${src}`);
-    return false;
-  }
-  fs.copyFileSync(src, dest);
-  console.log(`COPIED: ${destName} (${Math.round(fs.statSync(dest).size / 1024)} KB)`);
-  return true;
-}
 
 function captureUrlAsync(url, destName, { width = 1280, height = 800 } = {}) {
   return new Promise((resolve) => {
@@ -110,33 +99,15 @@ function serveAndCaptureAsync(distDir, destName, port, opts = {}) {
 }
 
 async function main() {
-  console.log('Harvesting curated production screenshots (async anti-freeze mode)...\n');
-
-  const ainaDir = '/root/projects/aina-gh-pages/images';
-  copyAsset(`${ainaDir}/03-sbr-monitoring-wa.jpg`, 'aina-sbr-monitoring.jpg');
-  copyAsset(`${ainaDir}/03-gizi-sheet-wa.jpg`, 'aina-gizi-sheet.jpg');
-  copyAsset(`${ainaDir}/03-sakernas-7tab-wa.jpg`, 'aina-sakernas-7tab.jpg');
-  copyAsset(`${ainaDir}/04-inda-typst-pdf.jpg`, 'aina-typst-pdf.jpg');
-  copyAsset(`${ainaDir}/05-mitra-spkrt-wa.jpg`, 'aina-mitra-wa.jpg');
-  copyAsset('/root/Cerdas/apps/client/android/Screenshot_20260114_174439.png', 'cerdas-mobile-form.png');
-
-  await captureUrlAsync('https://chat.dvlpid.my.id', 'lumis-login.png');
+  console.log('Capturing public production screenshots (anti-freeze mode)...\n');
   await captureUrlAsync('https://admin.dvlpid.my.id', 'dokterv-portal.png');
   await captureUrlAsync('https://ihkaru.github.io/research-bench/', 'research-bench-list.png');
-  await captureUrlAsync('https://ipds6104.github.io/aina/', 'aina-deck-cover.png');
-
-  await serveAndCaptureAsync('/root/projects/aegis-gateway/ui/dist', 'propylon-console.png', 44231);
-  await serveAndCaptureAsync('/root/projects/flashlearn/apps/web/dist', 'flashlearn-web.png', 44232, {
-    width: 1280,
-    height: 520
-  });
 
   try {
     execSync('pkill -9 -x chrome || true', { stdio: 'ignore' });
   } catch {
     // ignore
   }
-
   console.log('\nScreenshot harvest complete.');
 }
 

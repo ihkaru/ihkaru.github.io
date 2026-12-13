@@ -18,12 +18,12 @@
         id: 'Information System Technician',
         en: 'Information System Technician'
       },
-      company: 'Badan Pusat Statistik (BPS Mempawah)',
+      company: 'Instansi Statistik & Data Nasional (Unit Sistem Informasi)',
       period: 'Feb 2023 — Sekarang (3 thn 10 bln)',
-      location: 'Mempawah, Kalimantan Barat, Indonesia',
+      location: 'Kalimantan Barat, Indonesia',
       description: {
-        id: 'Merencanakan, mengimplementasikan, memelihara, dan melaporkan sistem informasi untuk mendukung Badan Pusat Statistik dalam kerangka Generic Statistical Business Process Model (GSBPM). Membangun infrastruktur Aina, Cerdas, rIDM SSO, Lumis Gateway, dan Dokter-V.',
-        en: 'Planning, implementing, maintaining, and reporting of information systems to support Badan Pusat Statistik (National Statistical Office of Indonesia) in its implementation of Generic Statistical Business Process Model (GSBPM).'
+        id: 'Merencanakan, mengimplementasikan, memelihara, dan melaporkan sistem informasi otomasi statistik dalam kerangka Generic Statistical Business Process Model (GSBPM). Membangun infrastruktur Aina, Cerdas, rIDM SSO, Lumis Gateway, dan Dokter-V.',
+        en: 'Planning, implementing, maintaining, and reporting automated statistical information systems under the Generic Statistical Business Process Model (GSBPM). Engineered Aina, Cerdas, rIDM SSO, Lumis Gateway, and Dokter-V.'
       },
       highlights: [
         'GSBPM Statistical Architecture',
@@ -36,9 +36,9 @@
         id: 'Administrative Assistant',
         en: 'Administrative Assistant'
       },
-      company: 'Badan Pusat Statistik (BPS Kubu Raya)',
+      company: 'Unit Operasional Data & Administrasi Regional',
       period: 'Okt 2022 — Feb 2023 (5 bln)',
-      location: 'Kubu Raya, Kalimantan Barat, Indonesia',
+      location: 'Kalimantan Barat, Indonesia',
       description: {
         id: 'Mendukung operasional tata kelola administrasi, validasi data, dan koordinasi teknis pengumpulan data statistik tingkat kabupaten.',
         en: 'Supported administrative operations, data validation, and technical coordination for district-level statistical operations.'
@@ -73,9 +73,9 @@
         id: 'Sarjana Terapan Statistika Komputasi (D-IV)',
         en: 'Bachelor of Applied Science in Computational Statistics'
       },
-      institution: 'Politeknik Statistika STIS (Sekolah Tinggi Ilmu Statistik BPS)',
+      institution: 'Perguruan Tinggi Kedinasan Statistika Komputasi',
       period: '2018 — 2022',
-      location: 'Jakarta Timur, Indonesia',
+      location: 'Jakarta, Indonesia',
       description: {
         id: 'Kurikulum mendalam dalam algoritma pemrosesan data statistik, machine learning, Sistem Informasi Geografis (GIS/Leaflet), sistem basis data, dan rekayasa perangkat lunak statistik resmi.',
         en: 'Comprehensive curriculum in statistical data algorithms, machine learning, Geographic Information Systems (GIS/Leaflet), database engines, and official statistics software engineering.'

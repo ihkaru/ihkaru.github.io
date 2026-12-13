@@ -21,8 +21,8 @@
         </div>
         <p class="text-xs font-reading text-neutral-500">
           {locale === 'id' 
-            ? 'Information System Technician di BPS Mempawah • Alumnus Komputasi Statistik STIS.' 
-            : 'Information System Technician at BPS Mempawah • STIS Computational Statistics Alumnus.'}
+            ? 'Systems, Data & AI Automation Engineer • Komputasi Statistik.' 
+            : 'Systems, Data & AI Automation Engineer • Computational Statistics.'}
         </p>
       </div>
 
@@ -65,16 +65,6 @@
         >
           <Github class="h-3.5 w-3.5" />
           <span>ihkaru</span>
-        </a>
-        <a
-          href="https://github.com/ipds6104"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-1 hover:text-white transition-colors"
-          title="GitHub ipds6104"
-        >
-          <Github class="h-3.5 w-3.5" />
-          <span>ipds6104</span>
         </a>
         <span class="text-neutral-600">|</span>
         <div class="inline-flex items-center gap-1 text-emerald-400">

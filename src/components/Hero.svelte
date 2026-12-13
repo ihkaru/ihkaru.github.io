@@ -23,11 +23,11 @@
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex items-center gap-1.5 rounded-md border border-neutral-800 bg-neutral-900/80 px-3 py-1 font-mono text-xs text-neutral-300">
             <Briefcase class="h-3.5 w-3.5 text-emerald-400" />
-            <span>Badan Pusat Statistik (BPS Mempawah)</span>
+            <span>Systems &amp; AI Automation Engineer</span>
           </div>
           <div class="inline-flex items-center gap-1.5 rounded-md border border-neutral-800 bg-neutral-900/80 px-3 py-1 font-mono text-xs text-neutral-400">
             <MapPin class="h-3.5 w-3.5 text-neutral-500" />
-            <span>Kalimantan Barat, Indonesia</span>
+            <span>Indonesia (Remote &amp; On-Site)</span>
           </div>
         </div>
 
@@ -46,8 +46,8 @@
         <!-- Core Mission / Bio -->
         <p class="text-sm sm:text-base text-neutral-300 font-reading leading-relaxed">
           {locale === 'id'
-            ? 'Membantu bisnis, UMKM, dan instansi memangkas pekerjaan manual yang lambat menjadi sistem otomatis: Bot WhatsApp pintar, web/aplikasi super ringan tanpa biaya server mahal, hingga pipeline olah data presisi. Berpengalaman membangun 7+ sistem produksi nyata untuk operasional BPS Kabupaten Mempawah.'
-            : 'Helping businesses, SMEs, and institutions turn slow manual workflows into reliable automated systems: smart WhatsApp AI agents, ultra-lightweight web apps with zero-bloat hosting, and precision data pipelines. Builder of 7+ production systems serving BPS Mempawah.'}
+            ? 'Membantu bisnis, UMKM, dan instansi memangkas pekerjaan manual yang lambat menjadi sistem otomatis: Bot WhatsApp pintar, web/aplikasi super ringan tanpa biaya server mahal, hingga pipeline olah data presisi. Berpengalaman membangun 7+ sistem produksi nyata untuk operasional survei dan pelaporan skala ratusan pengguna.'
+            : 'Helping businesses, SMEs, and institutions turn slow manual workflows into reliable automated systems: smart WhatsApp AI agents, ultra-lightweight web apps with zero-bloat hosting, and precision data pipelines. Builder of 7+ production systems serving hundreds of active users.'}
         </p>
 
         <!-- Direct Contact Actions (Touch target >= 44px) -->
@@ -107,7 +107,7 @@
         <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
           <div class="inline-flex items-center gap-1.5 rounded border border-neutral-800 bg-neutral-900/50 px-2.5 py-1 text-neutral-300">
             <GraduationCap class="h-3.5 w-3.5 text-teal-400" />
-            <span>Politeknik Statistika STIS (2018–2022)</span>
+            <span>D-IV Computational Statistics (2018–2022)</span>
           </div>
           <div class="inline-flex items-center gap-1.5 rounded border border-neutral-800 bg-neutral-900/50 px-2.5 py-1 text-neutral-300">
             <Cpu class="h-3.5 w-3.5 text-cyan-400" />
@@ -141,7 +141,7 @@
                 <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>Active Systems Eng</span>
               </span>
-              <span class="text-neutral-500">Mempawah</span>
+              <span class="text-neutral-500">Indonesia</span>
             </div>
           </div>
         </div>

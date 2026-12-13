@@ -41,7 +41,7 @@
         </span>
         <span class="font-mono text-xs text-neutral-500">priority: #1</span>
       </div>
-      <span class="font-mono text-xs text-neutral-400">ipds6104 / aina</span>
+      <span class="font-mono text-xs text-neutral-400">Pure Rust • WhatsApp AI</span>
     </div>
 
     <!-- Main Card Body -->
@@ -104,16 +104,18 @@
               <span>{locale === 'id' ? 'Lihat Semua Bukti & Arsitektur' : 'Explore Proof & Architecture'}</span>
             </button>
 
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-800/60 px-4 py-2.5 font-mono text-sm text-neutral-200 hover:border-neutral-600 hover:text-white transition-colors min-h-[44px]"
-            >
-              <Github class="h-4 w-4" />
-              <span>ipds6104/aina</span>
-              <ArrowUpRight class="h-3.5 w-3.5 text-neutral-400" />
-            </a>
+            {#if project.repoUrl}
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl border border-neutral-700 bg-neutral-800/60 px-4 py-2.5 font-mono text-sm text-neutral-200 hover:border-neutral-600 hover:text-white transition-colors min-h-[44px]"
+              >
+                <Github class="h-4 w-4" />
+                <span>GitHub Repository</span>
+                <ArrowUpRight class="h-3.5 w-3.5 text-neutral-400" />
+              </a>
+            {/if}
           </div>
         </div>
 

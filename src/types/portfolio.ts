@@ -42,7 +42,7 @@ export interface ProjectItem {
   category: ProjectCategory;
   priority: number; // 1 = Aina, 2 = Cerdas, dst.
   featured: boolean;
-  repoUrl: string;
+  repoUrl?: string;
   liveUrl?: string;
   techStack: string[];
   metrics: ProjectMetric[];
