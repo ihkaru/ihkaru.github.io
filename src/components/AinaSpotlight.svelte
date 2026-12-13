@@ -1,6 +1,9 @@
 <script lang="ts">
   import type { ProjectItem, Locale } from '../types/portfolio';
-  import { Terminal, Shield, Sparkles, Github, ArrowUpRight, CheckCircle2, Bot } from 'lucide-svelte';
+  import {
+    Terminal, Sparkles, Github, ArrowUpRight, CheckCircle2, Bot,
+    ChevronLeft, ChevronRight, Maximize2, X
+  } from 'lucide-svelte';
 
   interface Props {
     project: ProjectItem;
@@ -9,6 +12,22 @@
   }
 
   let { project, locale, onOpenModal }: Props = $props();
+
+  let activeShotIdx = $state(0);
+  let lightboxOpen = $state(false);
+
+  const shots = $derived(project.screenshots ?? []);
+  const currentShot = $derived(shots[activeShotIdx] ?? null);
+
+  function prev() {
+    if (shots.length === 0) return;
+    activeShotIdx = (activeShotIdx - 1 + shots.length) % shots.length;
+  }
+
+  function next() {
+    if (shots.length === 0) return;
+    activeShotIdx = (activeShotIdx + 1) % shots.length;
+  }
 </script>
 
 <section class="py-12 border-b border-neutral-900 bg-gradient-to-b from-neutral-950 via-neutral-900/20 to-neutral-950">
@@ -18,7 +37,7 @@
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono font-medium text-emerald-400">
           <Sparkles class="h-3.5 w-3.5" />
-          {locale === 'id' ? 'Proyek Utama (Flagship)' : 'Primary Flagship Project'}
+          {locale === 'id' ? 'Bukti Produksi Nyata (Flagship)' : 'Live Production Flagship'}
         </span>
         <span class="font-mono text-xs text-neutral-500">priority: #1</span>
       </div>
@@ -26,11 +45,11 @@
     </div>
 
     <!-- Main Card Body -->
-    <div class="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-8 backdrop-blur-sm shadow-xl transition-all hover:border-neutral-700/80">
+    <div class="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 sm:p-8 shadow-xl transition-all hover:border-neutral-700/80">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left: Project Narrative -->
-        <div class="lg:col-span-7 space-y-6">
+
+        <!-- Left: Business Problem & Technical Proof -->
+        <div class="lg:col-span-6 space-y-5">
           <div class="space-y-2">
             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-white flex items-center gap-3">
               <Bot class="h-8 w-8 text-emerald-400 shrink-0" />
@@ -41,12 +60,19 @@
             </p>
           </div>
 
-          <p class="text-sm sm:text-base text-neutral-300 font-reading leading-relaxed">
-            {project.subtitle[locale]}
-          </p>
+          {#if project.businessImpact}
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-4 space-y-1">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">
+                {locale === 'id' ? 'Masalah Bisnis yang Diselesaikan' : 'Business Problem Solved'}
+              </div>
+              <p class="text-sm text-neutral-200 font-reading leading-relaxed">
+                {project.businessImpact[locale]}
+              </p>
+            </div>
+          {/if}
 
           <!-- Metrics Row -->
-          <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="grid grid-cols-3 gap-3">
             {#each project.metrics as metric}
               <div class="rounded-xl border border-neutral-800 bg-neutral-950/70 p-3 space-y-1">
                 <div class="font-mono text-xs text-neutral-400">{metric.label}</div>
@@ -59,7 +85,7 @@
           </div>
 
           <!-- Feature Bullets -->
-          <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-neutral-300">
+          <ul class="space-y-2 text-xs sm:text-sm text-neutral-300">
             {#each project.highlights[locale] as highlight}
               <li class="flex items-start gap-2.5">
                 <CheckCircle2 class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -69,13 +95,13 @@
           </ul>
 
           <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-4">
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <button
               onclick={() => onOpenModal(project)}
               class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 font-sans text-sm font-semibold text-neutral-950 hover:bg-emerald-400 transition-colors cursor-pointer min-h-[44px]"
             >
               <Terminal class="h-4 w-4" />
-              <span>{locale === 'id' ? 'Buka Arsitektur & Alur Data' : 'Explore Architecture Flow'}</span>
+              <span>{locale === 'id' ? 'Lihat Semua Bukti & Arsitektur' : 'Explore Proof & Architecture'}</span>
             </button>
 
             <a
@@ -91,66 +117,109 @@
           </div>
         </div>
 
-        <!-- Right: Telemetry & WhatsApp Flow Simulation -->
-        <div class="lg:col-span-5 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-xs space-y-4 shadow-inner">
-          <!-- Terminal Header -->
-          <div class="flex items-center justify-between border-b border-neutral-800 pb-3 text-neutral-400">
-            <div class="flex items-center gap-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-yellow-500/80"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-green-500/80"></span>
-              <span class="ml-2 text-[11px] text-neutral-400">aina-core::telemetry</span>
-            </div>
-            <span class="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-400 border border-emerald-500/20">READY</span>
+        <!-- Right: Real Production Screenshot Gallery -->
+        <div class="lg:col-span-6 rounded-xl border border-neutral-800 bg-neutral-950 overflow-hidden shadow-inner">
+          <div class="flex items-center justify-between border-b border-neutral-800 bg-neutral-900/80 px-4 py-2.5 text-xs font-mono text-neutral-400">
+            <span>{locale === 'id' ? 'Tangkapan Layar Produksi Asli' : 'Real Production Screenshots'}</span>
+            <span class="text-emerald-400 font-semibold">{activeShotIdx + 1} / {shots.length}</span>
           </div>
 
-          <!-- WhatsApp Chat Simulation Mockup -->
-          <div class="space-y-3 pt-1">
-            <!-- Ingress Message -->
-            <div class="rounded-lg bg-neutral-900/90 border border-neutral-800/80 p-3 space-y-1">
-              <div class="flex items-center justify-between text-[11px] text-neutral-400">
-                <span class="font-bold text-neutral-300">Staff @ BPS Mempawah</span>
-                <span>09:41 AM</span>
-              </div>
-              <p class="text-neutral-200 font-sans text-xs">
-                "Aina, tolong periksa anomali data harga beras dan jalankan skrip perapian Parquet-nya."
+          {#if currentShot}
+            <div class="relative bg-neutral-900/40 h-[340px] sm:h-[400px] flex items-center justify-center overflow-hidden">
+              <img
+                src={currentShot.src}
+                alt={currentShot.caption[locale]}
+                class="w-full h-full object-contain bg-neutral-950"
+              />
+
+              <button
+                type="button"
+                onclick={() => (lightboxOpen = true)}
+                class="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-neutral-950/90 border border-neutral-700 px-3 py-1.5 text-xs font-mono text-neutral-200 hover:text-white hover:border-emerald-500/60 cursor-pointer min-h-[38px]"
+                aria-label="Perbesar tangkapan layar"
+              >
+                <Maximize2 class="h-3.5 w-3.5 text-emerald-400" />
+                <span>{locale === 'id' ? 'Zoom' : 'Zoom'}</span>
+              </button>
+
+              {#if shots.length > 1}
+                <button
+                  type="button"
+                  onclick={prev}
+                  class="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-neutral-950/85 border border-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center cursor-pointer"
+                  aria-label="Sebelumnya"
+                >
+                  <ChevronLeft class="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onclick={next}
+                  class="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-neutral-950/85 border border-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center cursor-pointer"
+                  aria-label="Berikutnya"
+                >
+                  <ChevronRight class="h-5 w-5" />
+                </button>
+              {/if}
+            </div>
+
+            <div class="p-3.5 border-t border-neutral-800 space-y-3 bg-neutral-900/50">
+              <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed">
+                {currentShot.caption[locale]}
               </p>
-            </div>
 
-            <!-- Agent Trace Log -->
-            <div class="p-2.5 rounded bg-black/60 border border-neutral-800/60 space-y-1 text-[11px] text-neutral-400">
-              <div class="text-cyan-400 font-bold">&gt; FTS5 Context Retrieval: 2.4ms (OK)</div>
-              <div class="text-neutral-400">&gt; Quota Pool: Google Account #4 (allocated)</div>
-              <div class="text-emerald-400">&gt; DAC Check: Staff authorized for workspace</div>
-              <div class="text-neutral-500">&gt; Engine: agy terminal sandboxed execution</div>
+              <!-- Thumbnail Strip -->
+              {#if shots.length > 1}
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                  {#each shots as shot, i}
+                    <button
+                      type="button"
+                      onclick={() => (activeShotIdx = i)}
+                      class="shrink-0 h-12 w-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer {activeShotIdx === i ? 'border-emerald-400' : 'border-neutral-800 opacity-60 hover:opacity-100'}"
+                      aria-label={`Pilih screenshot ${i + 1}`}
+                    >
+                      <img src={shot.src} alt="" class="h-full w-full object-cover" />
+                    </button>
+                  {/each}
+                </div>
+              {/if}
             </div>
-
-            <!-- Egress Response -->
-            <div class="rounded-lg bg-emerald-950/20 border border-emerald-800/30 p-3 space-y-1">
-              <div class="flex items-center justify-between text-[11px] text-emerald-400 font-bold">
-                <span class="flex items-center gap-1.5">
-                  <Bot class="h-3.5 w-3.5 text-emerald-400" />
-                  <span>Aina</span>
-                </span>
-                <span class="text-neutral-400 font-normal">09:41 AM</span>
-              </div>
-              <p class="text-neutral-200 font-sans text-xs">
-                "Siap. Anomali 3 sampel harga terdeteksi di pasar Sungai Kunyit. Script agregasi Parquet telah dieksekusi bersih tanpa error."
-              </p>
-            </div>
-          </div>
-
-          <!-- Footer Telemetry -->
-          <div class="flex items-center justify-between border-t border-neutral-800 pt-3 text-[11px] text-neutral-400">
-            <span class="flex items-center gap-1.5 text-neutral-300">
-              <Shield class="h-3.5 w-3.5 text-emerald-400" />
-              <span>Data Custodianship (DAC)</span>
-            </span>
-            <span class="text-emerald-400 font-semibold">100% Hermetic</span>
-          </div>
+          {/if}
         </div>
 
       </div>
     </div>
   </div>
 </section>
+
+{#if lightboxOpen && currentShot}
+  <div
+    class="fixed inset-0 z-[70] bg-black/92 flex flex-col items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+    onkeydown={(e) => e.key === 'Escape' && (lightboxOpen = false)}
+  >
+    <button
+      type="button"
+      onclick={() => (lightboxOpen = false)}
+      class="absolute inset-0 w-full h-full cursor-default"
+      aria-label="Tutup pratinjau"
+    ></button>
+    <button
+      type="button"
+      onclick={() => (lightboxOpen = false)}
+      class="absolute top-4 right-4 z-10 h-11 w-11 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-200 hover:text-white flex items-center justify-center cursor-pointer"
+      aria-label="Tutup"
+    >
+      <X class="h-5 w-5" />
+    </button>
+    <img
+      src={currentShot.src}
+      alt={currentShot.caption[locale]}
+      class="relative z-10 max-h-[82vh] max-w-[94vw] rounded-xl border border-neutral-800 object-contain shadow-2xl"
+    />
+    <p class="relative z-10 mt-3 text-xs sm:text-sm text-neutral-300 text-center max-w-2xl">
+      {currentShot.caption[locale]}
+    </p>
+  </div>
+{/if}

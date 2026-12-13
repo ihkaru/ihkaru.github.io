@@ -1,13 +1,22 @@
 export type ProjectCategory = 'systems' | 'ai' | 'enterprise' | 'education';
 
-export type ProjectIconKey = 
-  | 'bot' 
-  | 'database' 
-  | 'cpu' 
-  | 'shield' 
-  | 'key' 
-  | 'graduation-cap' 
-  | 'file-spreadsheet';
+export type ProjectIconKey =
+  | 'bot'
+  | 'database'
+  | 'cpu'
+  | 'shield'
+  | 'key'
+  | 'graduation-cap'
+  | 'file-spreadsheet'
+  | 'bar-chart';
+
+export interface ProjectScreenshot {
+  src: string;
+  caption: {
+    id: string;
+    en: string;
+  };
+}
 
 export interface ProjectMetric {
   label: string;
@@ -45,6 +54,11 @@ export interface ProjectItem {
     id: string;
     en: string;
   };
+  businessImpact?: {
+    id: string;
+    en: string;
+  };
+  screenshots?: ProjectScreenshot[];
   architectureSolution: {
     id: string;
     en: string;

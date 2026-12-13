@@ -25,4 +25,16 @@ if (existsSync(assets)) {
 // 3. Copy new assets
 cpSync(join(dist, 'assets'), assets, { recursive: true });
 
-console.log('✅ Synchronized dist output to root and assets directory.');
+// 4. Sync screenshots directory for GitHub Pages root serving
+const distShots = join(dist, 'screenshots');
+const rootShots = join(root, 'screenshots');
+if (existsSync(distShots)) {
+  if (existsSync(rootShots)) {
+    for (const f of readdirSync(rootShots)) {
+      unlinkSync(join(rootShots, f));
+    }
+  }
+  cpSync(distShots, rootShots, { recursive: true });
+}
+
+console.log('Synchronized dist output, assets, and screenshots to root directory.');

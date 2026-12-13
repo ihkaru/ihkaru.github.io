@@ -46,6 +46,17 @@
       </p>
     </div>
 
+    {#if project.businessImpact}
+      <div class="rounded-lg border border-emerald-500/20 bg-emerald-950/15 px-3 py-2.5 space-y-1">
+        <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">
+          {locale === 'id' ? 'Masalah yang Diselesaikan' : 'Problem Solved'}
+        </div>
+        <p class="text-xs text-neutral-200 leading-relaxed">
+          {project.businessImpact[locale]}
+        </p>
+      </div>
+    {/if}
+
     <!-- Metrics Row -->
     <div class="grid grid-cols-3 gap-2 border-y border-neutral-800/80 py-3">
       {#each project.metrics as metric}

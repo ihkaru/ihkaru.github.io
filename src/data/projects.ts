@@ -14,7 +14,56 @@ export const projects: ProjectItem[] = [
     priority: 1,
     featured: true,
     repoUrl: 'https://github.com/ipds6104/aina',
+    liveUrl: 'https://ipds6104.github.io/aina/',
     techStack: ['Rust 2024', 'Whatsmeow', 'Google AGY CLI', 'SQLite FTS5', 'Docker'],
+    businessImpact: {
+      id: 'Menghilangkan rekap manual ratusan data & pembuatan laporan PDF berjam-jam — tim cukup chat di WhatsApp, hasil Google Sheet 7 tab & dokumen formal jadi dalam hitungan menit.',
+      en: 'Eliminates hours of manual spreadsheet aggregation and formal PDF reporting — staff simply message WhatsApp and receive multi-tab Google Sheets and compiled reports in minutes.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/aina-sbr-monitoring.jpg',
+        caption: {
+          id: 'Monitoring otomatis progres 1.226 kasus ke Google Sheet & laporan ringkas di grup WhatsApp (07:09 WIB)',
+          en: 'Automated monitoring of 1,226 cases synced to Google Sheets & posted to WhatsApp group'
+        }
+      },
+      {
+        src: '/screenshots/aina-gizi-sheet.jpg',
+        caption: {
+          id: 'Riset & kompilasi data multi-indikator menjadi Google Spreadsheet siap pakai dalam 4 menit via chat WA',
+          en: 'Multi-indicator data research compiled into ready-to-use Google Sheets in 4 minutes via WhatsApp'
+        }
+      },
+      {
+        src: '/screenshots/aina-sakernas-7tab.jpg',
+        caption: {
+          id: 'Otomasi pengolahan 9 indikator menjadi 7 tab spreadsheet dengan laporan progres berkala',
+          en: 'Automated compilation of 9 statistical indicators into a 7-tab spreadsheet with progress heartbeats'
+        }
+      },
+      {
+        src: '/screenshots/aina-typst-pdf.jpg',
+        caption: {
+          id: 'Hasil PDF formal terkompilasi otomatis via Typst lengkap dengan kop resmi, notulensi Q&A, dan dokumentasi foto',
+          en: 'Formal PDF report compiled automatically via Typst with official header, Q&A notes, and photo documentation'
+        }
+      },
+      {
+        src: '/screenshots/aina-mitra-wa.jpg',
+        caption: {
+          id: 'Asisten komunikasi sopan mengundang dan mengonfirmasi mitra terpilih langsung di WhatsApp',
+          en: 'Polite autonomous assistant contacting and confirming selected partners directly on WhatsApp'
+        }
+      },
+      {
+        src: '/screenshots/aina-deck-cover.png',
+        caption: {
+          id: 'Presentasi arsitektur Aina melayani 167 personel tanpa instalasi aplikasi tambahan',
+          en: 'Aina architecture showcase serving 167 staff directly in WhatsApp with zero extra apps'
+        }
+      }
+    ],
     metrics: [
       { label: 'Latency', value: '<5ms', description: 'SQLite FTS5 BM25 Temporal Search' },
       { label: 'Pool Size', value: '5-11 Akun', description: 'Round-robin Google accounts with auto-failover' },
@@ -64,6 +113,19 @@ export const projects: ProjectItem[] = [
     featured: false,
     repoUrl: 'https://github.com/ihkaru/cerdas',
     techStack: ['Laravel 12 Octane', 'FrankenPHP', 'Vue 3', 'Framework7', 'Capacitor', 'SQLite'],
+    businessImpact: {
+      id: 'Menghemat biaya lisensi AppSheet ($10/user/bulan) menjadi Rp 0 per pengguna — survei lapangan tetap berjalan lancar di HP Android meski tanpa sinyal internet.',
+      en: 'Cuts AppSheet per-seat fees ($10/user/month) down to $0 — field data collection continues smoothly on Android even with zero internet connection.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/cerdas-mobile-form.png',
+        caption: {
+          id: 'Tampilan asli aplikasi Android Cerdas: form terstruktur, validasi otomatis, tangkap foto, dan koordinat GPS offline',
+          en: 'Real Cerdas Android client screen: structured form fields, instant photo capture, and offline GPS location'
+        }
+      }
+    ],
     metrics: [
       { label: 'User Limit', value: 'Unlimited', description: 'Zero per-seat licensing fees' },
       { label: 'Sync Mode', value: 'Offline-First', description: 'Bidirectional sync with SQLite PWA' },
@@ -113,6 +175,19 @@ export const projects: ProjectItem[] = [
     repoUrl: 'https://github.com/ihkaru/lumis',
     liveUrl: 'https://chat.dvlpid.my.id',
     techStack: ['Rust 1.93', 'Axum 0.8', 'Svelte 5 Runes', 'Bun 1.4', 'SQLite WAL', 'PostgreSQL'],
+    businessImpact: {
+      id: 'Menekan kebutuhan RAM server AI internal hingga 10x lebih hemat (<25 MB idle) dibanding Open WebUI/LibreChat, sekaligus mencegah kebocoran data sensitif perusahaan.',
+      en: 'Cuts internal AI server memory usage by 10x (<25 MB idle) compared to Open WebUI/LibreChat while blocking sensitive PII/secret leaks.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/lumis-login.png',
+        caption: {
+          id: 'Portal produksi Lumis (chat.dvlpid.my.id) dengan autentikasi enterprise & integrasi SSO SAML 2.0',
+          en: 'Live Lumis production portal (chat.dvlpid.my.id) with enterprise auth and SAML 2.0 SSO'
+        }
+      }
+    ],
     metrics: [
       { label: 'Idle RAM', value: '<25 MB', description: '10x more efficient than Node.js/Python' },
       { label: 'Guardrail', value: 'SIMD O(N+Z)', description: 'Aho-Corasick data loss prevention' },
@@ -161,6 +236,19 @@ export const projects: ProjectItem[] = [
     featured: false,
     repoUrl: 'https://github.com/ihkaru/propylon-gateway',
     techStack: ['Rust 2024', 'Zero-Unsafe', 'MCP Spec', 'DuckDB', 'Polars', 'NATS/Redis'],
+    businessImpact: {
+      id: 'Mengolah file data 128 MB+ secara lokal di gateway sebelum dikirim ke AI (hemat biaya token >99,9%) tanpa mengekspos API key mentah ke model.',
+      en: 'Processes 128 MB+ datasets locally inside the gateway before sending <1 KB summaries to AI (cutting token egress >99.9% without exposing raw API keys).'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/propylon-console.png',
+        caption: {
+          id: 'Gerbang akses Zero-Trust Propylon Gateway dengan proteksi Strict Airgapped & rIDM SAML 2.0',
+          en: 'Propylon Gateway Zero-Trust access barrier enforcing strict airgapped policy and rIDM SAML 2.0'
+        }
+      }
+    ],
     metrics: [
       { label: 'Safety', value: 'Zero Unsafe', description: '#![deny(unsafe_code)] enforced' },
       { label: 'Tests', value: '189 Passed', description: '100% test suite passing' },
@@ -210,6 +298,19 @@ export const projects: ProjectItem[] = [
     repoUrl: 'https://github.com/ipds6104/auth',
     liveUrl: 'https://auth.dvlpid.my.id',
     techStack: ['Rust', 'SAML 2.0', 'OIDC', 'Argon2id', 'Bcrypt Migration', 'SQLite'],
+    businessImpact: {
+      id: 'Menyatukan login berbagai aplikasi internal (1 akun untuk semua sistem) dengan server super hemat 40–60 MB RAM menggantikan Keycloak 1,5 GB.',
+      en: 'Unifies login across internal web apps (one account for all systems) in 40–60 MB RAM instead of a 1.5 GB Keycloak JVM server.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/propylon-console.png',
+        caption: {
+          id: 'Integrasi aktif rIDM SSO (auth.dvlpid.my.id/t/bps) melindungi akses aplikasi enterprise via SAML 2.0',
+          en: 'Active rIDM SSO (auth.dvlpid.my.id/t/bps) protecting enterprise applications via SAML 2.0'
+        }
+      }
+    ],
     metrics: [
       { label: 'Idle RAM', value: '40-60 MB', description: 'Replaces 1.5GB JVM Keycloak instance' },
       { label: 'Hashing', value: 'Argon2id', description: 'Auto-rehash from legacy bcrypt' },
@@ -258,6 +359,19 @@ export const projects: ProjectItem[] = [
     featured: false,
     repoUrl: 'https://github.com/ihkaru/flashlearn',
     techStack: ['Bun', 'Elysia.js', 'PostgreSQL (Drizzle)', 'Svelte 5', 'Framework7 v9', 'OpenAPI 3.1'],
+    businessImpact: {
+      id: 'Mempercepat pelatihan tim & onboarding materi teknis: baca ringkas, uji pemahaman via kuis, lalu langsung hafalkan poin penting lewat kartu 3D active-recall.',
+      en: 'Accelerates team training & onboarding: concise reading, instant quizzes, and immediate 3D active-recall flashcards.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/flashlearn-web.png',
+        caption: {
+          id: 'Antarmuka web FlashLearn dengan pencarian workspace cepat dan pratinjau kartu active-recall interaktif',
+          en: 'FlashLearn web interface featuring instant workspace search and interactive active-recall card preview'
+        }
+      }
+    ],
     metrics: [
       { label: 'Architecture', value: 'Hexagonal', description: 'Strict Ports & Adapters separation' },
       { label: 'Recall Mode', value: '3D Cards', description: 'Instant conversion of quiz into flip cards' },
@@ -307,6 +421,19 @@ export const projects: ProjectItem[] = [
     repoUrl: 'https://github.com/ihkaru/sipedas',
     liveUrl: 'https://admin.dvlpid.my.id',
     techStack: ['PHP 8.4', 'FrankenPHP Octane', 'MySQL', 'Redis', 'Whatsmeow / Aina', 'arc42'],
+    businessImpact: {
+      id: 'Mencegah bentrok jadwal petugas, memvalidasi batas honor resmi otomatis, dan mengubah foto serta catatan lapangan menjadi laporan perjalanan dinas rapi.',
+      en: 'Prevents staff schedule conflicts, enforces statutory payment limits automatically, and turns field notes + photos into formal trip reports.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/dokterv-portal.png',
+        caption: {
+          id: 'Portal produksi Dokter-V (admin.dvlpid.my.id) untuk digitalisasi dan verifikasi transaksi & penugasan real-time',
+          en: 'Live Dokter-V portal (admin.dvlpid.my.id) for real-time financial & assignment verification'
+        }
+      }
+    ],
     metrics: [
       { label: 'SLA Deploy', value: '<10 Menit', description: 'Automated CI/CD zero-downtime deployment' },
       { label: 'Compliance', value: 'SBM 2026', description: 'Automated PMK honor ceiling enforcement' },
@@ -339,6 +466,68 @@ export const projects: ProjectItem[] = [
       { step: '02 Validasi', title: 'SBM 2026 Honor Ceiling', detail: 'Pengecekan kumulatif batas honor bulanan mitra sebelum SPK diterbitkan.' },
       { step: '03 LPD AI', title: 'Automated Trip Report', detail: 'AI mengolah foto & ringkasan lapangan menjadi laporan dinas formal PUEBI.' },
       { step: '04 Approval', title: 'WhatsApp Mobile Approval', detail: 'Pimpinan menerima notifikasi ringkas dan menyetujui berkas langsung dari WhatsApp.' }
+    ]
+  },
+  {
+    id: 'research-bench',
+    slug: 'research-bench',
+    title: 'Research Bench',
+    iconKey: 'bar-chart',
+    subtitle: {
+      id: 'Platform benchmarking objektif (Cost vs Return) berbasis bukti nyata untuk mengambil keputusan bisnis tanpa bias hype.',
+      en: 'Domain-agnostic objective benchmarking platform (Cost vs Return) backed by real-world evidence without social hype.'
+    },
+    category: 'systems',
+    priority: 8,
+    featured: false,
+    repoUrl: 'https://github.com/ihkaru/research-bench',
+    liveUrl: 'https://ihkaru.github.io/research-bench/',
+    techStack: ['Svelte 5 Runes', 'TypeScript', 'Bun', 'JSONL Git-as-DB', 'GitHub Pages'],
+    businessImpact: {
+      id: 'Mengubah puluhan diskusi riset mentah menjadi skor Fit 0-100, matriks Kuadran 2x2 interaktif, dan perbandingan hingga 3 opsi — 100% statis dengan biaya server Rp 0.',
+      en: 'Turns raw research threads into 0-100 Fit scores, an interactive 2x2 Quadrant matrix, and 3-way side-by-side comparisons at $0 hosting cost.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/research-bench-list.png',
+        caption: {
+          id: 'Tampilan produksi Research Bench (ihkaru.github.io/research-bench) dengan 50 kasus terdeduplikasi & filter dinamis',
+          en: 'Live Research Bench UI (ihkaru.github.io/research-bench) ranking 50 deduplicated cases with live filters'
+        }
+      }
+    ],
+    metrics: [
+      { label: 'Hosting Cost', value: 'Rp 0 / bln', description: 'Static Git-as-DB on GitHub Pages' },
+      { label: 'Bundle Size', value: '~40 KB', description: 'Gzipped Svelte 5 + client engine' },
+      { label: 'Flexibility', value: 'Schema-Driven', description: 'Reusable across any research domain' }
+    ],
+    highlights: {
+      id: [
+        'Benchmarking Multi-Dimensi: mengukur Waktu Belajar, Jam Luang, Modal, SDM, dan Effective Hourly Rate (EHR) dari estimasi median P50.',
+        '2x2 Quadrant Zoom & Pan: memetakan langsung opsi Low Cost - High Return dengan anti-overlap label & gesture mobile.',
+        'Fleksibel Lintas Topik: cukup ganti file schema.json & items.jsonl untuk riset bidang apa pun tanpa mengubah kode UI.',
+        'Zero-Backend Persistence: seluruh perubahan data divalidasi oleh GitHub Actions dan otomatis ter-deploy saat git push.'
+      ],
+      en: [
+        'Multi-Dimensional Benchmarking: measures learning time, weekly hours, capital, HR dependency, and median Effective Hourly Rate.',
+        'Interactive 2x2 Quadrant: zoom/pan scatter plot highlighting Low Cost - High Return opportunities with mobile gestures.',
+        'Domain-Agnostic Schemas: swap schema.json and items.jsonl for any research topic without touching UI code.',
+        'Zero-Backend Persistence: validated by GitHub Actions and auto-deployed on git push.'
+      ]
+    },
+    problemStatement: {
+      id: 'Riset peluang bisnis atau perbandingan vendor di media sosial sering bias oleh klaim sepihak, lupa menghitung waktu belajar dan biaya tersembunyi, serta sulit dibandingkan secara adil.',
+      en: 'Evaluating business opportunities or tools from social media is often skewed by survivorship bias, hiding time and capital costs.'
+    },
+    architectureSolution: {
+      id: 'Aplikasi statis Svelte 5 yang membaca schema.json dan items.jsonl tervalidasi CI, melakukan normalisasi min-max dan pembobotan dinamis langsung di browser tanpa server.',
+      en: 'Static Svelte 5 decision engine reading CI-validated schema.json and items.jsonl to run real-time min-max normalization and custom weighting in the browser.'
+    },
+    architectureFlow: [
+      { step: '01 Harvest', title: 'CLI Signal Extraction', detail: 'Agen AI memanen klaim dan reality check komentar beserta bukti URL.' },
+      { step: '02 Validate', title: 'Deterministic Schema Gate', detail: 'Skrip Bun memeriksa keunikan ID, tipe metrik, dan validitas URL.' },
+      { step: '03 Score', title: 'Client-Side Scoring', detail: 'Normalisasi polaritas dan penghitungan Fit Score + EHR real-time.' },
+      { step: '04 Publish', title: 'Zero-Cost Static Deploy', detail: 'GitHub Actions membangun bundel ~40KB ke GitHub Pages.' }
     ]
   }
 ];

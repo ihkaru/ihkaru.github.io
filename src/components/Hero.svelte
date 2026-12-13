@@ -38,20 +38,28 @@
           </h1>
           <p class="text-base sm:text-xl font-mono text-emerald-400 font-medium">
             {locale === 'id' 
-              ? 'Information System Technician & Alumnus Komputasi Statistik STIS' 
-              : 'Information System Technician & Computational Statistics Alumnus'}
+              ? 'Otomasi Sistem Data, Bot WhatsApp AI & Web Ringan' 
+              : 'Data Automation, WhatsApp AI Agents & Lightweight Web Systems'}
           </p>
         </div>
 
         <!-- Core Mission / Bio -->
         <p class="text-sm sm:text-base text-neutral-300 font-reading leading-relaxed">
           {locale === 'id'
-            ? 'Merencanakan, mengimplementasikan, dan memelihara sistem informasi otomasi statistik untuk mendukung Badan Pusat Statistik (BPS) dalam kerangka kerja Generic Statistical Business Process Model (GSBPM). Mengembangkan arsitektur backend Pure Rust, agen AI otonom, sistem data offline-first, dan ekosistem enterprise tanpa mock.'
-            : 'Planning, implementing, and maintaining automated statistical information systems for the National Statistical Office of Indonesia (BPS) under the Generic Statistical Business Process Model (GSBPM). Crafting high-performance Pure Rust backends, autonomous AI agents, offline-first survey systems, and zero-mock enterprise architectures.'}
+            ? 'Membantu bisnis, UMKM, dan instansi memangkas pekerjaan manual yang lambat menjadi sistem otomatis: Bot WhatsApp pintar, web/aplikasi super ringan tanpa biaya server mahal, hingga pipeline olah data presisi. Berpengalaman membangun 7+ sistem produksi nyata untuk operasional BPS Kabupaten Mempawah.'
+            : 'Helping businesses, SMEs, and institutions turn slow manual workflows into reliable automated systems: smart WhatsApp AI agents, ultra-lightweight web apps with zero-bloat hosting, and precision data pipelines. Builder of 7+ production systems serving BPS Mempawah.'}
         </p>
 
         <!-- Direct Contact Actions (Touch target >= 44px) -->
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            href="#layanan"
+            class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 font-sans text-xs font-semibold text-neutral-950 hover:bg-emerald-400 transition-colors min-h-[44px]"
+          >
+            <Terminal class="h-4 w-4" />
+            <span>{locale === 'id' ? 'Lihat Paket Solusi (< Rp 1 Jt)' : 'View Starter Solutions'}</span>
+          </a>
+
           <a
             href="https://wa.me/6289625345646"
             target="_blank"

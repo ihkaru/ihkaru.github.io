@@ -39,8 +39,8 @@
         </h2>
         <p class="text-sm text-neutral-400 font-reading mt-1">
           {locale === 'id' 
-            ? '6 Proyek Unggulan Teruji: Bebas mock, footprint memori minimal, dan arsitektur enterprise.' 
-            : '6 Battle-Tested Flagships: Zero-mock, low-memory footprint, and enterprise architectures.'}
+            ? '7 Sistem Produksi Teruji: Dilengkapi tangkapan layar asli, dampak bisnis terukur, dan arsitektur bebas mock.' 
+            : '7 Battle-Tested Systems: Backed by real production screenshots, measurable outcomes, and zero-mock architectures.'}
         </p>
       </div>
 

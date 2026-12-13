@@ -6,6 +6,7 @@
   import Hero from './components/Hero.svelte';
   import AinaSpotlight from './components/AinaSpotlight.svelte';
   import ProjectGrid from './components/ProjectGrid.svelte';
+  import ServicePackages from './components/ServicePackages.svelte';
   import ExperienceSection from './components/ExperienceSection.svelte';
   import ProjectModal from './components/ProjectModal.svelte';
   import Footer from './components/Footer.svelte';
@@ -23,13 +24,15 @@
 
   function openModal(project: ProjectItem) {
     selectedProject = project;
-    history.replaceState(null, '', `#project-${project.slug}`);
+    if (window.location.hash !== `#project-${project.slug}`) {
+      history.pushState(null, '', `#project-${project.slug}`);
+    }
   }
 
   function closeModal() {
     selectedProject = null;
     if (window.location.hash.startsWith('#project-')) {
-      history.replaceState(null, '', window.location.pathname);
+      history.back();
     }
   }
 
@@ -148,8 +151,11 @@
     <!-- Flagship Spotlight: Aina -->
     <AinaSpotlight project={ainaProject} {locale} onOpenModal={openModal} />
 
-    <!-- Curated Project Grid: Cerdas, Lumis, Propylon, rIDM, FlashLearn, Dokter-V -->
+    <!-- Curated Project Grid -->
     <ProjectGrid {projects} {locale} onOpenModal={openModal} />
+
+    <!-- Freelance Starter Service Packages -->
+    <ServicePackages {locale} onOpenModal={openModal} />
 
     <!-- Career Experience & Academic Background -->
     <ExperienceSection {locale} />

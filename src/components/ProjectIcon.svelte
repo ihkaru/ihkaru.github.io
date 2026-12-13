@@ -8,6 +8,7 @@
     KeyRound,
     GraduationCap,
     FileSpreadsheet,
+    BarChart3,
     Terminal
   } from 'lucide-svelte';
 
@@ -33,6 +34,8 @@
   <GraduationCap class={className} />
 {:else if name === 'file-spreadsheet'}
   <FileSpreadsheet class={className} />
+{:else if name === 'bar-chart'}
+  <BarChart3 class={className} />
 {:else}
   <Terminal class={className} />
 {/if}
