@@ -12,21 +12,21 @@
 
   const variantStyles: Record<string, string> = {
     default:
-      'border-transparent bg-neutral-900 text-white dark:bg-neutral-800 dark:text-neutral-100',
+      'border-[#161513] bg-[#161513] text-[#f4f0e8] dark:border-[#f4f0e8] dark:bg-[#f4f0e8] dark:text-[#121110]',
     secondary:
-      'border-transparent bg-stone-200 text-neutral-800 dark:bg-neutral-900 dark:text-neutral-300',
+      'border-[#d6cfc2] bg-[#ebe5da] text-[#161513] dark:border-[#2e2a26] dark:bg-[#1a1816] dark:text-[#f4f0e8]',
     outline:
-      'border-stone-300 text-neutral-700 dark:border-neutral-800 dark:text-neutral-300',
+      'border-[#cfc6b7] bg-transparent text-[#524d46] dark:border-[#332f2a] dark:text-[#a8a29e]',
     emerald:
-      'border-emerald-700/25 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300',
+      'border-[#1b4332]/30 bg-[#1b4332]/8 text-[#1b4332] dark:border-[#d97757]/40 dark:bg-[#d97757]/12 dark:text-[#e69a7e]',
     amber:
-      'border-amber-700/25 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300'
+      'border-[#9a3412]/30 bg-[#9a3412]/8 text-[#9a3412] dark:border-[#d97757]/35 dark:bg-[#d97757]/10 dark:text-[#e69a7e]'
   };
 </script>
 
 <div
   class={cn(
-    'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold font-mono transition-colors',
+    'inline-flex items-center rounded-sm border px-2 py-0.5 text-[11px] font-medium font-mono transition-colors',
     variantStyles[variant] || variantStyles.default,
     className
   )}

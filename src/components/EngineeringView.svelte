@@ -2,9 +2,8 @@
   import type { Locale, ProjectItem } from '../types/portfolio';
   import { projects } from '../data/projects';
   import AppVisualPreview from './AppVisualPreview.svelte';
-  import ProjectIcon from './ProjectIcon.svelte';
   import Badge from '../lib/components/ui/badge.svelte';
-  import { ArrowLeft, Terminal, Github, ArrowUpRight, Briefcase, GraduationCap } from 'lucide-svelte';
+  import { ArrowLeft, Github, ArrowUpRight } from 'lucide-svelte';
 
   interface Props {
     locale: Locale;
@@ -29,14 +28,14 @@
   );
 </script>
 
-<section class="py-10 sm:py-14 border-b border-stone-200 dark:border-neutral-900">
+<section class="py-10 sm:py-14 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
     <!-- Top Return Bar & Technical Header -->
     <div class="space-y-6">
       <button
         type="button"
         onclick={onBackToServices}
-        class="inline-flex items-center gap-2 rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-mono font-semibold text-neutral-800 hover:border-emerald-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 min-h-[44px]"
+        class="inline-flex items-center gap-2 rounded-md border border-[#c7bfb0] bg-[#faf8f3] px-3.5 py-2 text-xs font-mono font-medium text-[#161513] hover:border-[#1b4332] dark:border-[#332f2a] dark:bg-[#1a1816] dark:text-[#f4f0e8] min-h-[44px]"
       >
         <ArrowLeft class="h-4 w-4" aria-hidden="true" />
         <span>{locale === 'id' ? 'Kembali ke Halaman Layanan' : 'Back to Services View'}</span>
@@ -44,17 +43,17 @@
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <div class="font-mono text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold">
+          <div class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] font-medium">
             Systems Engineering Mode
           </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-white">
+          <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8]">
             {locale === 'id'
               ? 'Arsitektur Sistem, Rust & Otomasi Skala Produksi'
               : 'Systems Architecture, Rust & Production Automation'}
           </h1>
-          <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 font-reading leading-relaxed">
+          <p class="text-sm sm:text-base text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
             {locale === 'id'
-              ? 'Tampilan teknis khusus rekruter, CTO, dan sesama engineer. Menampilkan sistem yang benar-benar dibangun dan diverifikasi, tanpa item duplikat atau tautan terblokir.'
+              ? 'Tampilan teknis khusus rekruter, CTO, dan sesama engineer. Menampilkan arsitektur orisinil, efisiensi memori, dan bukti uji tanpa duplikasi atau tautan terblokir.'
               : 'Technical view tailored for recruiters, CTOs, and fellow engineers. Focused on original architecture, memory efficiency, and verifiable deliverables.'}
           </p>
         </div>
@@ -65,10 +64,10 @@
             <button
               type="button"
               onclick={() => (activeFilter = f.id)}
-              class={`rounded-lg border px-3 py-2 font-mono text-xs font-medium transition-colors min-h-[44px] ${
+              class={`rounded-md border px-3 py-2 font-mono text-xs font-medium transition-colors min-h-[44px] ${
                 activeFilter === f.id
-                  ? 'border-emerald-700 bg-emerald-700 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-neutral-950'
-                  : 'border-stone-300 bg-white text-neutral-700 hover:border-stone-400 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+                  ? 'border-[#1b4332] bg-[#1b4332] text-white dark:border-[#d97757] dark:bg-[#d97757] dark:text-[#121110]'
+                  : 'border-[#c7bfb0] bg-[#faf8f3] text-[#524d46] hover:text-[#161513] dark:border-[#332f2a] dark:bg-[#1a1816] dark:text-[#a8a29e]'
               }`}
             >
               {f.label[locale]}
@@ -78,16 +77,16 @@
       </div>
     </div>
 
-    <!-- Filtered Project Grid (with honest empty state) -->
+    <!-- Filtered Project Grid (Honest Empty State) -->
     {#if filtered.length === 0}
-      <div class="rounded-2xl border border-stone-200 bg-white p-8 text-center space-y-3 dark:border-neutral-800 dark:bg-neutral-900/50">
-        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+      <div class="rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-8 text-center space-y-3 dark:border-[#2e2a26] dark:bg-[#1a1816]">
+        <p class="text-sm text-[#524d46] dark:text-[#a8a29e]">
           {locale === 'id' ? 'Belum ada proyek pada kategori ini.' : 'No projects in this category yet.'}
         </p>
         <button
           type="button"
           onclick={() => (activeFilter = 'all')}
-          class="inline-flex items-center rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white min-h-[44px]"
+          class="inline-flex items-center rounded-md bg-[#1b4332] px-4 py-2 text-xs font-semibold text-white dark:bg-[#d97757] dark:text-[#121110] min-h-[44px]"
         >
           {locale === 'id' ? 'Tampilkan Semua Proyek' : 'Show All Projects'}
         </button>
@@ -96,53 +95,50 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {#each filtered as project (project.id)}
           <article
-            class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 space-y-5 dark:border-neutral-800 dark:bg-neutral-900/50"
+            class="flex flex-col justify-between rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 space-y-5 dark:border-[#2e2a26] dark:bg-[#1a1816]"
           >
             <div class="space-y-4">
               <AppVisualPreview {project} {locale} isModal={false} />
 
               <div class="flex items-center justify-between gap-2">
                 <Badge variant="outline">{project.category.toUpperCase()}</Badge>
-                <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">#{project.priority}</span>
+                <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">0{project.priority}</span>
               </div>
 
               <div class="space-y-1.5">
-                <h2 class="text-xl font-bold text-neutral-950 dark:text-white flex items-center gap-2">
-                  <ProjectIcon name={project.iconKey} class="h-5 w-5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                  <span>{project.title[locale]}</span>
+                <h2 class="font-display text-2xl font-medium text-[#161513] dark:text-[#f4f0e8]">
+                  {project.title[locale]}
                 </h2>
-                <p class="text-sm text-neutral-600 dark:text-neutral-300 font-reading leading-relaxed">
+                <p class="text-sm text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
                   {project.subtitle[locale]}
                 </p>
               </div>
 
-              <!-- Real Metrics Row -->
-              <div class="grid grid-cols-3 gap-2 border-y border-stone-200 py-3 dark:border-neutral-800">
+              <div class="grid grid-cols-3 gap-2 border-y border-[#d6cfc2] py-3 dark:border-[#2e2a26]">
                 {#each project.metrics as metric}
                   <div class="space-y-0.5 min-w-0">
-                    <div class="font-mono text-[10px] text-neutral-500 dark:text-neutral-400 truncate">{metric.label}</div>
-                    <div class="font-mono text-xs sm:text-sm font-bold text-neutral-900 dark:text-white truncate">{metric.value}</div>
+                    <div class="font-mono text-[10px] text-[#524d46] dark:text-[#a8a29e] truncate">{metric.label}</div>
+                    <div class="font-mono text-xs sm:text-sm font-semibold text-[#161513] dark:text-[#f4f0e8] truncate">{metric.value}</div>
                   </div>
                 {/each}
               </div>
 
               <div class="flex flex-wrap gap-1.5">
                 {#each project.techStack as tech}
-                  <span class="rounded bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-neutral-700 border border-stone-200 dark:bg-neutral-950 dark:text-neutral-300 dark:border-neutral-800">
+                  <span class="rounded-sm bg-[#ebe5da]/80 px-2 py-0.5 font-mono text-[11px] text-[#524d46] border border-[#d6cfc2] dark:bg-[#121110] dark:text-[#a8a29e] dark:border-[#2e2a26]">
                     {tech}
                   </span>
                 {/each}
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-200 dark:border-neutral-800">
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-[#d6cfc2] dark:border-[#2e2a26]">
               <button
                 type="button"
                 onclick={() => onOpenModal(project)}
-                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-800 hover:text-emerald-950 dark:text-emerald-400 dark:hover:text-emerald-300 min-h-[44px]"
+                class="font-mono text-xs font-semibold text-[#1b4332] hover:underline underline-offset-4 dark:text-[#d97757] min-h-[44px]"
               >
-                <Terminal class="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{locale === 'id' ? 'Detail Arsitektur' : 'Architecture Spec'}</span>
+                {locale === 'id' ? 'Detail Arsitektur' : 'Architecture Spec'}
               </button>
 
               <div class="flex items-center gap-2">
@@ -151,7 +147,7 @@
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-stone-50 p-2 text-neutral-700 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-300 min-h-[44px] min-w-[44px]"
+                    class="inline-flex items-center justify-center rounded-md border border-[#c7bfb0] bg-[#f4f0e8] p-2 text-[#161513] hover:border-[#1b4332] dark:border-[#332f2a] dark:bg-[#121110] dark:text-[#f4f0e8] min-h-[44px] min-w-[44px]"
                     aria-label="Live Demo"
                     title="Live Demo"
                   >
@@ -163,7 +159,7 @@
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center rounded-lg border border-stone-300 bg-stone-50 p-2 text-neutral-700 hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-300 min-h-[44px] min-w-[44px]"
+                    class="inline-flex items-center justify-center rounded-md border border-[#c7bfb0] bg-[#f4f0e8] p-2 text-[#161513] hover:border-[#1b4332] dark:border-[#332f2a] dark:bg-[#121110] dark:text-[#f4f0e8] min-h-[44px] min-w-[44px]"
                     aria-label="GitHub Repository"
                     title="GitHub Repository"
                   >
@@ -178,36 +174,34 @@
     {/if}
 
     <!-- Clean Career & Academic Background -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-      <div class="rounded-2xl border border-stone-200 bg-white p-6 space-y-3 dark:border-neutral-800 dark:bg-neutral-900/50">
-        <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-          <Briefcase class="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-          <span>{locale === 'id' ? 'Ringkasan Pengalaman' : 'Experience Summary'}</span>
+    <div class="grid grid-cols-1 md:grid-cols-2 border-y border-[#d6cfc2] dark:border-[#2e2a26] md:divide-x divide-y md:divide-y-0 divide-[#d6cfc2] dark:divide-[#2e2a26]">
+      <div class="py-6 md:pr-8 space-y-3">
+        <div class="font-mono text-xs font-medium text-[#9a3412] dark:text-[#d97757]">
+          {locale === 'id' ? 'Pengalaman' : 'Experience'}
         </div>
-        <div class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
+        <div class="space-y-2.5 text-sm text-[#524d46] dark:text-[#a8a29e]">
           <div>
-            <div class="font-bold text-neutral-950 dark:text-white">Information System Technician (2023 - Sekarang)</div>
-            <div class="text-xs text-neutral-500 dark:text-neutral-400">Unit Sistem Informasi & Pengolahan Data Regional</div>
+            <div class="font-semibold text-[#161513] dark:text-[#f4f0e8]">Information System Technician (2023 - Sekarang)</div>
+            <div class="text-xs">Unit Sistem Informasi & Pengolahan Data Regional</div>
           </div>
           <div>
-            <div class="font-bold text-neutral-950 dark:text-white">Back End Developer (2022)</div>
-            <div class="text-xs text-neutral-500 dark:text-neutral-400">Arksana Studio, Pontianak</div>
+            <div class="font-semibold text-[#161513] dark:text-[#f4f0e8]">Back End Developer (2022)</div>
+            <div class="text-xs">Arksana Studio, Pontianak</div>
           </div>
         </div>
       </div>
 
-      <div class="rounded-2xl border border-stone-200 bg-white p-6 space-y-3 dark:border-neutral-800 dark:bg-neutral-900/50">
-        <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-          <GraduationCap class="h-4 w-4 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
-          <span>{locale === 'id' ? 'Pendidikan Formal' : 'Education'}</span>
+      <div class="py-6 md:pl-8 space-y-3">
+        <div class="font-mono text-xs font-medium text-[#9a3412] dark:text-[#d97757]">
+          {locale === 'id' ? 'Pendidikan formal' : 'Education'}
         </div>
-        <div class="space-y-1.5 text-sm text-neutral-700 dark:text-neutral-300">
-          <div class="font-bold text-neutral-950 dark:text-white">
+        <div class="space-y-1.5 text-sm text-[#524d46] dark:text-[#a8a29e]">
+          <div class="font-semibold text-[#161513] dark:text-[#f4f0e8]">
             {locale === 'id'
               ? 'Sarjana Terapan Statistika Komputasi (D-IV, 2018-2022)'
               : 'B.App.Sc. in Computational Statistics (2018-2022)'}
           </div>
-          <p class="text-xs text-neutral-600 dark:text-neutral-400 font-reading leading-relaxed">
+          <p class="text-xs font-reading leading-relaxed">
             {locale === 'id'
               ? 'Fokus pada komputasi statistik, basis data relasional, Sistem Informasi Geografis (GIS/Leaflet), dan rekayasa perangkat lunak.'
               : 'Focused on statistical computing, relational databases, Geographic Information Systems (GIS/Leaflet), and software engineering.'}

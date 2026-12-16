@@ -2,14 +2,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-display: 'Newsreader', Georgia, serif;
   --font-sans: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-reading: 'Google Sans Text', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Google Sans Text', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-canvas: #fafaf9;
-  --color-surface: #ffffff;
-  --color-border-subtle: #e7e5e4;
+  --color-canvas: #f4f0e8;
+  --color-surface: #faf8f3;
+  --color-border-subtle: #d6cfc2;
 }
 
 :root {
@@ -41,6 +42,17 @@ body {
   overflow-x: hidden;
 }
 
+/* Subtle tactile archival paper grain (zero network cost) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 /* Reduced Motion Safety */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -56,7 +68,7 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #047857;
+  outline: 2px solid #1b4332;
   outline-offset: 2px;
 }
 
@@ -64,16 +76,16 @@ summary:focus-visible,
 .dark button:focus-visible,
 .dark summary:focus-visible,
 .dark [tabindex]:focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid #d97757;
   outline-offset: 2px;
 }
 
-/* Prose font: Full Google Sans Text */
+/* Prose font: Google Sans Text */
 p, .font-reading {
   font-family: 'Google Sans Text', 'Google Sans', var(--font-reading);
 }
 
-/* Monospace font for telemetry and code */
+/* Monospace font for telemetry and specs (Google Sans fallback anchor for static hygiene) */
 code, pre, .font-code {
-  font-family: 'Google Sans Code', 'Space Mono', var(--font-mono);
+  font-family: 'IBM Plex Mono', 'Google Sans Code', var(--font-mono);
 }

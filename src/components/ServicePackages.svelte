@@ -3,7 +3,7 @@
   import { projects } from '../data/projects';
   import { servicePackages } from '../data/services';
   import Badge from '../lib/components/ui/badge.svelte';
-  import { MessageSquare, FileSpreadsheet, Globe, Bot, ArrowUpRight, CheckCircle2 } from 'lucide-svelte';
+  import { MessageSquare } from 'lucide-svelte';
 
   interface Props {
     locale: Locale;
@@ -21,55 +21,53 @@
   }
 </script>
 
-<section id="layanan" class="py-12 sm:py-16 border-b border-stone-200 dark:border-neutral-900">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-8">
-    <div class="max-w-2xl space-y-2">
-      <div class="font-mono text-xs uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold">
-        {locale === 'id' ? 'Paket Layanan & Estimasi Biaya' : 'Service Scope & Pricing'}
+<section id="layanan" class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+    <div class="max-w-2xl space-y-2.5">
+      <div class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] font-medium">
+        01 / {locale === 'id' ? 'Layanan & estimasi biaya' : 'Services & pricing'}
       </div>
-      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-white">
+      <h2 class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8]">
         {locale === 'id'
           ? 'Pilih dari masalah yang paling mendesak di tim Anda'
           : 'Start from your most urgent operational bottleneck'}
       </h2>
-      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 font-reading leading-relaxed">
+      <p class="text-sm sm:text-base text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
         {locale === 'id'
-          ? 'Paket ringan cocok untuk mulai cepat dan hemat biaya server. Kebutuhan bot WhatsApp atau aplikasi lapangan dikerjakan berdasarkan scope yang disepakati.'
+          ? 'Paket ringan cocok untuk mulai cepat tanpa tagihan server bulanan. Kebutuhan bot WhatsApp atau aplikasi lapangan dikerjakan berdasarkan scope yang disepakati.'
           : 'Starter packages ship fast with zero monthly hosting bills. Custom WhatsApp bots and field apps are scoped transparently.'}
       </p>
     </div>
 
-    <!-- Band 1: 2 Starter Tiers -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {#each starterPackages as pkg (pkg.id)}
+    <!-- Band 1: Hairline-Divided 2-Column Editorial Ledger (Zero Floating Boxes / Zero Tinted Icon Squares) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 border-y border-[#d6cfc2] dark:border-[#2e2a26] md:divide-x divide-y md:divide-y-0 divide-[#d6cfc2] dark:divide-[#2e2a26]">
+      {#each starterPackages as pkg, idx (pkg.id)}
         <div
-          class="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 space-y-5 dark:border-neutral-800 dark:bg-neutral-900/50"
+          class={`flex flex-col justify-between py-7 space-y-6 ${
+            idx === 0 ? 'md:pr-8' : 'md:pl-8'
+          }`}
         >
           <div class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="h-10 w-10 rounded-lg border border-emerald-700/20 bg-emerald-50 flex items-center justify-center text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
-                {#if pkg.icon === 'web'}
-                  <Globe class="h-5 w-5" aria-hidden="true" />
-                {:else}
-                  <FileSpreadsheet class="h-5 w-5" aria-hidden="true" />
-                {/if}
-              </div>
+              <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
+                01.{idx + 1}
+              </span>
               <Badge variant="emerald">{pkg.price[locale]}</Badge>
             </div>
 
             <div class="space-y-2">
-              <h3 class="text-lg sm:text-xl font-bold text-neutral-950 dark:text-white leading-snug">
+              <h3 class="font-display text-2xl font-medium text-[#161513] dark:text-[#f4f0e8] leading-snug">
                 {pkg.title[locale]}
               </h3>
-              <p class="text-sm text-neutral-600 dark:text-neutral-300 font-reading leading-relaxed">
+              <p class="text-sm text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
                 {pkg.problem[locale]}
               </p>
             </div>
 
-            <ul class="space-y-2.5 pt-3 border-t border-stone-200 dark:border-neutral-800 text-sm text-neutral-700 dark:text-neutral-300">
+            <ul class="space-y-2.5 pt-3 border-t border-[#e2dcd0] dark:border-[#26231f] text-sm text-[#161513] dark:text-[#e7e2d9]">
               {#each pkg.deliverables[locale] as item}
                 <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] mt-1 shrink-0" aria-hidden="true">/</span>
                   <span>{item}</span>
                 </li>
               {/each}
@@ -77,14 +75,13 @@
           </div>
 
           <div class="space-y-2.5 pt-2">
-            {#each pkg.proofProjectIds as pid, idx}
+            {#each pkg.proofProjectIds as pid, pIdx}
               <button
                 type="button"
                 onclick={() => openProof(pid)}
-                class="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-stone-50 px-3.5 py-2.5 font-mono text-xs font-medium text-neutral-800 hover:border-emerald-700 hover:text-emerald-800 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300 transition-colors min-h-[44px]"
+                class="w-full inline-flex items-center justify-center rounded-md border border-[#c7bfb0] bg-[#faf8f3] px-3.5 py-2.5 font-mono text-xs font-medium text-[#161513] hover:border-[#1b4332] hover:text-[#1b4332] dark:border-[#332f2a] dark:bg-[#1a1816] dark:text-[#f4f0e8] dark:hover:border-[#d97757] transition-colors min-h-[44px]"
               >
-                <span>{pkg.proofLabels[idx][locale]}</span>
-                <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                {pkg.proofLabels[pIdx][locale]}
               </button>
             {/each}
 
@@ -92,7 +89,7 @@
               href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya tertarik diskusi paket "${pkg.title.id}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-500 dark:text-neutral-950 dark:hover:bg-emerald-400 transition-colors min-h-[44px]"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#1b4332] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#143326] dark:bg-[#d97757] dark:text-[#121110] dark:hover:bg-[#e68767] transition-colors min-h-[44px]"
             >
               <MessageSquare class="h-4 w-4" aria-hidden="true" />
               <span>{locale === 'id' ? 'Diskusi Paket Ini di WhatsApp' : 'Discuss on WhatsApp'}</span>
@@ -102,33 +99,31 @@
       {/each}
     </div>
 
-    <!-- Band 2: Full-Width Custom Tier -->
+    <!-- Band 2: Inverted High-Contrast Custom Editorial Band -->
     {#if customPackage}
-      <div
-        class="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900/50"
-      >
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="rounded-md bg-[#161513] text-[#f4f0e8] p-6 sm:p-8 dark:bg-[#1e1b18] dark:border dark:border-[#332f2a]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-3">
-              <div class="h-10 w-10 rounded-lg border border-emerald-700/20 bg-emerald-50 flex items-center justify-center text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400">
-                <Bot class="h-5 w-5" aria-hidden="true" />
-              </div>
-              <Badge variant="outline">{customPackage.price[locale]}</Badge>
+              <span class="font-mono text-xs text-[#d97757]">01.3 / Custom Scope</span>
+              <span class="rounded-sm border border-[#4a433c] px-2 py-0.5 font-mono text-[11px] text-[#e7e2d9]">
+                {customPackage.price[locale]}
+              </span>
             </div>
 
             <div class="space-y-2">
-              <h3 class="text-xl sm:text-2xl font-bold text-neutral-950 dark:text-white leading-snug">
+              <h3 class="font-display text-2xl sm:text-3xl font-medium text-[#f4f0e8] leading-snug">
                 {customPackage.title[locale]}
               </h3>
-              <p class="text-sm text-neutral-600 dark:text-neutral-300 font-reading leading-relaxed">
+              <p class="text-sm text-[#cfc8bc] font-reading leading-relaxed">
                 {customPackage.problem[locale]}
               </p>
             </div>
 
-            <ul class="space-y-2 pt-2 text-sm text-neutral-700 dark:text-neutral-300">
+            <ul class="space-y-2 pt-2 text-sm text-[#e7e2d9]">
               {#each customPackage.deliverables[locale] as item}
                 <li class="flex items-start gap-2.5">
-                  <CheckCircle2 class="h-4 w-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span class="font-mono text-xs text-[#d97757] mt-1 shrink-0" aria-hidden="true">/</span>
                   <span>{item}</span>
                 </li>
               {/each}
@@ -140,10 +135,9 @@
               <button
                 type="button"
                 onclick={() => openProof(pid)}
-                class="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-stone-50 px-4 py-2.5 font-mono text-xs font-medium text-neutral-800 hover:border-emerald-700 hover:text-emerald-800 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-200 dark:hover:border-emerald-500/50 dark:hover:text-emerald-300 transition-colors min-h-[44px]"
+                class="w-full inline-flex items-center justify-center rounded-md border border-[#3d3731] bg-[#211e1b] px-4 py-2.5 font-mono text-xs font-medium text-[#f4f0e8] hover:border-[#d97757] transition-colors min-h-[44px]"
               >
-                <span>{customPackage.proofLabels[idx][locale]}</span>
-                <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                {customPackage.proofLabels[idx][locale]}
               </button>
             {/each}
 
@@ -151,7 +145,7 @@
               href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya ingin konsultasi kebutuhan custom "${customPackage.title.id}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-3 text-sm font-semibold text-white hover:bg-neutral-800 dark:bg-emerald-500 dark:text-neutral-950 dark:hover:bg-emerald-400 transition-colors min-h-[44px]"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#d97757] px-4 py-3 text-sm font-semibold text-[#121110] hover:bg-[#e68767] transition-colors min-h-[44px]"
             >
               <MessageSquare class="h-4 w-4" aria-hidden="true" />
               <span>{locale === 'id' ? 'Konsultasi Kebutuhan Custom' : 'Scope Custom Build'}</span>

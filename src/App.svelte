@@ -95,10 +95,10 @@
   });
 </script>
 
-<div id="top" class="min-h-screen flex flex-col justify-between bg-stone-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+<div id="top" class="min-h-screen flex flex-col justify-between bg-[#f4f0e8] text-[#161513] dark:bg-[#121110] dark:text-[#f4f0e8]">
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-emerald-700 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[#1b4332] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
   >
     {locale === 'id' ? 'Langsung ke konten utama' : 'Skip to main content'}
   </a>

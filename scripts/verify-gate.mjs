@@ -56,6 +56,9 @@ if (existsSync(indexSrcPath)) {
   const srcHtml = readFileSync(indexSrcPath, 'utf-8');
   assert(srcHtml.includes('src="/src/main.ts"'), 'index.src.html points directly to /src/main.ts');
   assert(srcHtml.includes('Google+Sans'), 'index.src.html loads Google Sans from Google Fonts');
+  assert(srcHtml.includes('Newsreader'), 'index.src.html loads Newsreader editorial display serif');
+  assert(srcHtml.includes('IBM+Plex+Mono'), 'index.src.html loads IBM Plex Mono technical face');
+  assert(!srcHtml.includes('Space+Mono'), 'index.src.html does not load AI-slop default Space Mono');
 }
 
 const viteConfigPath = join(ROOT_DIR, 'vite.config.ts');
@@ -186,6 +189,7 @@ if (existsSync(assetsDir)) {
     for (const term of FORBIDDEN_LEAK_TERMS) {
       assert(!content.includes(term), `Compiled bundle assets/${bundle} free of '${term}'`);
     }
+    assert(!content.includes('TODO: Media Demo'), `Compiled bundle assets/${bundle} free of raw 'TODO: Media Demo'`);
   }
 }
 
