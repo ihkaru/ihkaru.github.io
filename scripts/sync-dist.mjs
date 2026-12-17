@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { copyFileSync, cpSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
+import { copyFileSync, cpSync, readdirSync, unlinkSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const root = resolve('.');
@@ -7,7 +7,7 @@ const dist = join(root, 'dist');
 const assets = join(root, 'assets');
 
 if (!existsSync(dist)) {
-  console.error('❌ dist/ directory not found. Run vite build first.');
+  console.error('dist/ directory not found. Run vite build first.');
   process.exit(1);
 }
 
@@ -15,17 +15,24 @@ if (!existsSync(dist)) {
 copyFileSync(join(dist, 'index.src.html'), join(root, 'index.html'));
 copyFileSync(join(dist, 'index.src.html'), join(root, '404.html'));
 
-// 2. Clean old assets
+// 2. Copy compiled tools/rekap-csv/index.src.html -> tools/rekap-csv/index.html
+const distRekapHtml = join(dist, 'tools', 'rekap-csv', 'index.src.html');
+if (existsSync(distRekapHtml)) {
+  mkdirSync(join(root, 'tools', 'rekap-csv'), { recursive: true });
+  copyFileSync(distRekapHtml, join(root, 'tools', 'rekap-csv', 'index.html'));
+}
+
+// 3. Clean old assets
 if (existsSync(assets)) {
   for (const f of readdirSync(assets)) {
     unlinkSync(join(assets, f));
   }
 }
 
-// 3. Copy new assets
+// 4. Copy new assets
 cpSync(join(dist, 'assets'), assets, { recursive: true });
 
-// 4. Sync screenshots directory for GitHub Pages root serving
+// 5. Sync screenshots directory for GitHub Pages root serving
 const distShots = join(dist, 'screenshots');
 const rootShots = join(root, 'screenshots');
 if (existsSync(distShots)) {
@@ -37,4 +44,4 @@ if (existsSync(distShots)) {
   cpSync(distShots, rootShots, { recursive: true });
 }
 
-console.log('Synchronized dist output, assets, and screenshots to root directory.');
+console.log('Synchronized dist output, tool pages, assets, and screenshots to root directory.');

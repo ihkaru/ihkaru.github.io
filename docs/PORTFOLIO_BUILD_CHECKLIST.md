@@ -14,13 +14,13 @@ Dokumen ini mencatat daftar karya yang sudah layak, placeholder yang sengaja dis
   - [ ] Tambahkan pemilih tanggal/jam dan form singkat yang menghasilkan pesan WhatsApp terformat rapi (`https://wa.me/...`).
   - [ ] Deploy statis dan catat skor loading nyata sebelum memajangnya.
 
-### 2. `tool-rekap-invoice` -> `ihkaru.github.io/tools/rekap-invoice/`
+### 2. `rekap-cepat` -> `ihkaru.github.io/tools/rekap-csv/` (SELESAI)
 - **Tujuan**: Senjata *build-in-public* & lead magnet gratis di Threads untuk menarik pemilik UMKM, admin, dan freelancer.
-- **Yang harus dibangun**:
-  - [ ] Parser CSV/Excel 100% client-side di browser (tanpa upload ke server, privasi terjamin).
-  - [ ] Tombol **"Coba Data Contoh"** 1 klik agar pengunjung HP bisa langsung mengetes tanpa menyiapkan file.
-  - [ ] Ringkasan otomatis (total omzet, item terlaris, grafik ringkas) + tombol **Unduh Laporan PDF**.
-  - [ ] Tab atau mode pembuat **Invoice PDF Cepat + Tombol Kirim Tagihan Sopan ke WhatsApp**.
+- **Status Implementasi**:
+  - [x] Parser CSV/Excel 100% client-side (`PapaParse` + `read-excel-file` MIT) + 2 dataset contoh instan (`?sample=kopi`, `?sample=toko`).
+  - [x] Pembersihan otomatis duplikat, baris kosong, baris `TOTAL`, status `Dibatalkan`, serta normalisasi nama item.
+  - [x] Grafik interaktif SVG + ekspor PDF A4 (`jsPDF` lazy-loaded), CSV bersih (UTF-8 BOM), dan salin/kirim ringkasan WhatsApp.
+  - [x] Terpasang live di portofolio utama dan terhubung ke Paket `01.2`.
 
 ---
 

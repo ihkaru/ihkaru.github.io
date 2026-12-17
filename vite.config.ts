@@ -12,7 +12,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: 'index.src.html'
+        main: 'index.src.html',
+        rekapCsv: 'tools/rekap-csv/index.src.html'
       }
     }
   }

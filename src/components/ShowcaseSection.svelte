@@ -12,7 +12,7 @@
 
   let { locale, onOpenModal }: Props = $props();
 
-  const liveProject = projects.find((p) => p.id === 'research-bench');
+  const liveProjects = projects.filter((p) => p.status === 'live');
   const preparingProjects = projects.filter(
     (p) => (p.audience === 'services' || p.audience === 'both') && p.status === 'preparing-demo'
   );
@@ -37,8 +37,8 @@
       </p>
     </div>
 
-    <!-- Tier 1: Live Spotlight (Research Bench) -->
-    {#if liveProject}
+    <!-- Tier 1: Live Spotlights (Rekap Cepat & Research Bench) -->
+    {#each liveProjects as liveProject (liveProject.id)}
       <div class="rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 sm:p-8 dark:border-[#2e2a26] dark:bg-[#1a1816]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-4">
@@ -71,8 +71,8 @@
               {#if liveProject.liveUrl}
                 <a
                   href={liveProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={liveProject.liveUrl.startsWith('https://ihkaru.github.io/tools/') ? undefined : '_blank'}
+                  rel={liveProject.liveUrl.startsWith('https://ihkaru.github.io/tools/') ? undefined : 'noopener noreferrer'}
                   class="inline-flex items-center gap-2 rounded-md bg-[#1b4332] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#143326] dark:bg-[#d97757] dark:text-[#121110] dark:hover:bg-[#e68767] transition-colors min-h-[44px]"
                 >
                   <span>{locale === 'id' ? 'Buka Live Demo' : 'Open Live Demo'}</span>
@@ -95,7 +95,7 @@
           </div>
         </div>
       </div>
-    {/if}
+    {/each}
 
     <!-- Tier 2: Production Systems Pending Clean Business Demo (Hairline 2-Column Dossier) -->
     <div class="space-y-4">

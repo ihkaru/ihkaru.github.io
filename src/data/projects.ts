@@ -2,6 +2,72 @@ import type { ProjectItem, PlannedDemoItem } from '../types/portfolio';
 
 export const projects: ProjectItem[] = [
   {
+    id: 'rekap-cepat',
+    slug: 'rekap-cepat',
+    title: {
+      id: 'Rekap Cepat: Olah Excel/CSV ke Laporan PDF',
+      en: 'Rekap Cepat: Client-Side Excel/CSV to PDF Report'
+    },
+    iconKey: 'file-spreadsheet',
+    subtitle: {
+      id: 'Tool gratis 100% di browser untuk membersihkan duplikat Excel/CSV, melihat grafik omzet, dan mengekspor laporan PDF A4 tanpa upload ke server.',
+      en: '100% client-side browser tool to deduplicate messy Excel/CSV exports, chart revenue, and export A4 PDF reports with zero server uploads.'
+    },
+    category: 'web-tool',
+    audience: 'both',
+    status: 'live',
+    priority: 1,
+    repoUrl: 'https://github.com/ihkaru/ihkaru.github.io',
+    liveUrl: 'https://ihkaru.github.io/tools/rekap-csv/',
+    techStack: ['Svelte 5 Runes', 'TypeScript', 'PapaParse', 'read-excel-file', 'jsPDF'],
+    businessImpact: {
+      id: 'Drop file ekspor kasir atau marketplace langsung di HP/laptop: duplikat & baris TOTAL otomatis dibersihkan, ringkasan WhatsApp siap salin, dan laporan PDF A4 jadi dalam hitungan detik.',
+      en: 'Drop POS or marketplace spreadsheets on phone or desktop: removes duplicates and summary rows automatically, generates WhatsApp digests, and exports A4 PDFs in seconds.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/rekap-cepat-web.png',
+        caption: {
+          id: 'Tampilan aktif Rekap Cepat (ihkaru.github.io/tools/rekap-csv/) mengolah data contoh Kedai Kopi Senja secara lokal di browser.',
+          en: 'Live Rekap Cepat UI (ihkaru.github.io/tools/rekap-csv/) processing the sample coffee shop dataset locally in the browser.'
+        }
+      }
+    ],
+    metrics: [
+      { label: 'Privasi', value: '100% Lokal', description: 'Zero file upload to any server' },
+      { label: 'Hosting', value: 'Rp 0 / bln', description: 'Static GitHub Pages delivery' },
+      { label: 'Format', value: 'CSV + XLSX', description: 'Auto-detect IDR & flexible dates' }
+    ],
+    highlights: {
+      id: [
+        'Membersihkan baris duplikat identik, baris kosong, baris TOTAL, dan status Dibatalkan secara otomatis.',
+        'Merapikan penulisan nama produk yang tidak konsisten agar omzet per item terjumlah akurat.',
+        'Ekspor 1 klik ke Laporan PDF A4, CSV bersih (UTF-8 BOM), dan ringkasan siap kirim ke WhatsApp.',
+        'Dilengkapi 2 dataset contoh instan dan lazy-loading library PDF/Excel agar tetap ringan dibuka di HP.'
+      ],
+      en: [
+        'Automatically removes exact duplicate rows, blank lines, TOTAL rows, and cancelled orders.',
+        'Normalizes inconsistent product casing and whitespace so per-item totals aggregate accurately.',
+        'One-click export to A4 vector PDF, clean UTF-8 CSV (with BOM), and formatted WhatsApp digest.',
+        'Includes 2 instant sample datasets and lazy-loaded PDF/Excel engines for fast mobile loading.'
+      ]
+    },
+    problemStatement: {
+      id: 'Banyak pemilik UMKM dan admin harus merapikan file ekspor CSV/Excel berulang kali secara manual, atau ragu mengunggah data penjualan mereka ke situs konverter online yang mengirim file ke server asing.',
+      en: 'Small business owners and admins waste time cleaning messy CSV/Excel exports manually or hesitate to upload sensitive sales data to server-side online converters.'
+    },
+    architectureSolution: {
+      id: 'Mesin pembersih dan agregasi TypeScript O(N) murni di sisi klien dengan PapaParse, read-excel-file (MIT, bebas CVE SheetJS lama), grafik SVG interaktif, serta jsPDF yang di-load hanya saat tombol ekspor ditekan.',
+      en: 'Pure O(N) client-side TypeScript cleaning and aggregation engine using PapaParse, MIT read-excel-file, pure SVG charts, and lazy-loaded jsPDF.'
+    },
+    architectureFlow: [
+      { step: '01 Parse', title: 'Local File Reader', detail: 'Membaca CSV/TSV/XLSX langsung di memori browser tanpa upload.' },
+      { step: '02 Clean', title: 'Dedupe & Normalize', detail: 'Membuang duplikat, baris TOTAL/batal, dan merapikan nama item.' },
+      { step: '03 Analyze', title: 'Single-Pass Rollup', detail: 'Menghitung KPI omzet, tren periode, dan peringkat produk.' },
+      { step: '04 Export', title: 'PDF / CSV / WA', detail: 'Menghasilkan laporan PDF A4, CSV bersih, dan teks ringkasan WA.' }
+    ]
+  },
+  {
     id: 'research-bench',
     slug: 'research-bench',
     title: {
@@ -16,7 +82,7 @@ export const projects: ProjectItem[] = [
     category: 'web-tool',
     audience: 'both',
     status: 'live',
-    priority: 1,
+    priority: 2,
     repoUrl: 'https://github.com/ihkaru/research-bench',
     liveUrl: 'https://ihkaru.github.io/research-bench/',
     techStack: ['Svelte 5 Runes', 'TypeScript', 'Bun', 'JSONL Git-as-DB', 'GitHub Pages'],
@@ -82,7 +148,7 @@ export const projects: ProjectItem[] = [
     category: 'automation',
     audience: 'both',
     status: 'preparing-demo',
-    priority: 2,
+    priority: 3,
     techStack: ['Rust 2024', 'Whatsmeow', 'SQLite FTS5', 'Typst PDF', 'Google Sheets API'],
     businessImpact: {
       id: 'Memangkas pekerjaan rekap manual berjam-jam: cukup kirim perintah atau file lewat chat WhatsApp, sistem menyusun Google Sheet multi-tab dan laporan PDF dalam hitungan menit.',
@@ -163,7 +229,7 @@ export const projects: ProjectItem[] = [
     category: 'field-app',
     audience: 'both',
     status: 'preparing-demo',
-    priority: 3,
+    priority: 4,
     repoUrl: 'https://github.com/ihkaru/cerdas',
     techStack: ['Laravel 12 Octane', 'FrankenPHP', 'Vue 3', 'Framework7', 'Capacitor', 'SQLite'],
     businessImpact: {
@@ -245,7 +311,7 @@ export const projects: ProjectItem[] = [
     category: 'systems',
     audience: 'engineering',
     status: 'preparing-demo',
-    priority: 4,
+    priority: 6,
     repoUrl: 'https://github.com/ihkaru/lumis',
     techStack: ['Rust 1.93', 'Axum 0.8', 'Svelte 5 Runes', 'Bun 1.4', 'SQLite WAL', 'PostgreSQL'],
     businessImpact: {
@@ -325,7 +391,7 @@ export const projects: ProjectItem[] = [
     category: 'systems',
     audience: 'engineering',
     status: 'preparing-demo',
-    priority: 5,
+    priority: 6,
     repoUrl: 'https://github.com/ihkaru/propylon-gateway',
     techStack: ['Rust 2024', 'Zero-Unsafe', 'MCP Spec', 'DuckDB', 'Polars', 'SHA-256 Audit'],
     businessImpact: {
@@ -419,35 +485,6 @@ export const plannedDemos: PlannedDemoItem[] = [
         'Build 1 focused fictional business demo (e.g. Dental Clinic or Barbershop)',
         'Include service filters, price estimator, and pre-filled WhatsApp booking slot',
         'Deploy statically at /demos/booking-umkm/ and verify mobile load speed'
-      ]
-    }
-  },
-  {
-    id: 'tool-rekap-invoice',
-    iconKey: 'file-spreadsheet',
-    title: {
-      id: 'Tool Gratis Browser: Rekap Excel/CSV & Invoice PDF Cepat',
-      en: 'Free Browser Tool: Instant Excel/CSV Recap & PDF Invoice'
-    },
-    targetPath: 'ihkaru.github.io/tools/rekap-invoice/',
-    benefit: {
-      id: 'Olah file penjualan CSV/Excel atau buat invoice PDF plus pesan tagihan WA sopan langsung di browser tanpa login dan tanpa upload ke server.',
-      en: 'Summarize CSV/Excel sales or generate PDF invoices and polite WhatsApp reminders 100% locally in the browser.'
-    },
-    statusLabel: {
-      id: 'Segera Hadir (Lead Magnet Threads)',
-      en: 'Coming Soon (Lead Magnet)'
-    },
-    todoItems: {
-      id: [
-        'Bangun parser CSV/Excel 100% client-side + tombol "Coba Data Contoh" instan',
-        'Tambahkan ekspor laporan PDF rapi dan tombol kirim tagihan sopan ke WhatsApp',
-        'Rilis sebagai tool gratis untuk bahan sharing dan lead magnet di Threads'
-      ],
-      en: [
-        'Build 100% client-side CSV/Excel parser with a one-click sample dataset button',
-        'Add clean PDF export and pre-filled polite WhatsApp invoice reminder',
-        'Launch as a free utility for Threads sharing and inbound leads'
       ]
     }
   },

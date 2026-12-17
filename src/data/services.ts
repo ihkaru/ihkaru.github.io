@@ -65,11 +65,11 @@ export const servicePackages: ServicePackage[] = [
         'Clear usage guide + initial bug-fix guarantee'
       ]
     },
-    proofProjectIds: ['aina'],
+    proofProjectIds: ['rekap-cepat'],
     proofLabels: [
       {
-        id: 'Lihat Alur Otomasi Sheet & PDF (Aina)',
-        en: 'Inspect Sheet & PDF Workflow (Aina)'
+        id: 'Coba Tool Gratis: Rekap Cepat (Excel/CSV -> PDF)',
+        en: 'Try Free Browser Tool: Rekap Cepat (Excel/CSV -> PDF)'
       }
     ]
   },

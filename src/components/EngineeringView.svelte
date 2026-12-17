@@ -16,7 +16,7 @@
   let activeFilter = $state<string>('all');
 
   const filters = [
-    { id: 'all', label: { id: 'Semua (5)', en: 'All (5)' } },
+    { id: 'all', label: { id: `Semua (${projects.length})`, en: `All (${projects.length})` } },
     { id: 'systems', label: { id: 'Systems & Rust', en: 'Systems & Rust' } },
     { id: 'automation', label: { id: 'Automation', en: 'Automation' } },
     { id: 'field-app', label: { id: 'Field App', en: 'Field App' } },
