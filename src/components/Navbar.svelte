@@ -25,7 +25,7 @@
   }: Props = $props();
 
   const serviceLinks = [
-    { href: '#layanan', label: { id: 'Paket', en: 'Services' } },
+    { href: '#layanan', label: { id: 'Layanan', en: 'Services' } },
     { href: '#karya', label: { id: 'Karya', en: 'Work' } },
     { href: '#alur', label: { id: 'Alur & FAQ', en: 'FAQ' } },
     { href: '#tentang', label: { id: 'Kontak', en: 'Contact' } }

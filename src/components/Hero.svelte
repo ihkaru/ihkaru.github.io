@@ -36,7 +36,7 @@
             href="#layanan"
             class="inline-flex items-center justify-center rounded-md bg-[#1b4332] px-5 py-3 text-sm font-semibold text-white hover:bg-[#143326] dark:bg-[#d97757] dark:text-[#121110] dark:hover:bg-[#e68767] transition-colors min-h-[44px]"
           >
-            {locale === 'id' ? 'Lihat Paket & Estimasi Biaya' : 'View Packages & Pricing'}
+            {locale === 'id' ? 'Lihat Layanan & Model Kerja' : 'View Services & Capabilities'}
           </a>
 
           <a

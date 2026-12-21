@@ -25,7 +25,7 @@
   <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
     <div class="max-w-2xl space-y-2.5">
       <div class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] font-medium">
-        01 / {locale === 'id' ? 'Layanan & estimasi biaya' : 'Services & pricing'}
+        01 / {locale === 'id' ? 'Layanan & model kerja' : 'Services & engagement'}
       </div>
       <h2 class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8]">
         {locale === 'id'
@@ -34,8 +34,8 @@
       </h2>
       <p class="text-sm sm:text-base text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
         {locale === 'id'
-          ? 'Paket ringan cocok untuk mulai cepat tanpa tagihan server bulanan. Kebutuhan bot WhatsApp atau aplikasi lapangan dikerjakan berdasarkan scope yang disepakati.'
-          : 'Starter packages ship fast with zero monthly hosting bills. Custom WhatsApp bots and field apps are scoped transparently.'}
+          ? 'Setiap proyek dimulai dari sesi scoping singkat agar solusi tepat sasaran. Investasi ditetapkan secara transparan berdasarkan kompleksitas dan dampak bisnis, bukan tarif template.'
+          : 'Every engagement starts with a brief scoping discussion so the build fits your exact workflow. Investment is quoted transparently based on complexity and business impact, never flat commodity templates.'}
       </p>
     </div>
 
@@ -53,7 +53,7 @@
               <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
                 01.{idx + 1}
               </span>
-              <div data-rv-frame><Badge variant="emerald">{pkg.price[locale]}</Badge></div>
+              <div data-rv-frame><Badge variant="emerald">{pkg.engagement[locale]}</Badge></div>
             </div>
 
             <div class="space-y-2">
@@ -89,13 +89,13 @@
 
             <a
               data-rv-frame
-              href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya tertarik diskusi paket "${pkg.title.id}".`)}`}
+              href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya tertarik berdiskusi mengenai "${pkg.title.id}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
               class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#1b4332] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#143326] dark:bg-[#d97757] dark:text-[#121110] dark:hover:bg-[#e68767] transition-colors min-h-[44px]"
             >
               <MessageSquare class="h-4 w-4" aria-hidden="true" />
-              <span>{locale === 'id' ? 'Diskusi Paket Ini di WhatsApp' : 'Discuss on WhatsApp'}</span>
+              <span>{locale === 'id' ? 'Diskusikan Kebutuhan Anda' : 'Discuss Your Scope'}</span>
             </a>
           </div>
         </div>
@@ -110,7 +110,7 @@
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs text-[#d97757]">01.3 / Custom Scope</span>
               <span class="rounded-sm border border-[#4a433c] px-2 py-0.5 font-mono text-[11px] text-[#e7e2d9]">
-                {customPackage.price[locale]}
+                {customPackage.engagement[locale]}
               </span>
             </div>
 
@@ -153,11 +153,17 @@
               class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#d97757] px-4 py-3 text-sm font-semibold text-[#121110] hover:bg-[#e68767] transition-colors min-h-[44px]"
             >
               <MessageSquare class="h-4 w-4" aria-hidden="true" />
-              <span>{locale === 'id' ? 'Konsultasi Kebutuhan Custom' : 'Scope Custom Build'}</span>
+              <span>{locale === 'id' ? 'Jadwalkan Scoping via WhatsApp' : 'Schedule Scoping on WhatsApp'}</span>
             </a>
           </div>
         </div>
       </div>
     {/if}
+
+    <p class="pt-2 border-t border-[#d6cfc2] dark:border-[#2e2a26] font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
+      {locale === 'id'
+        ? 'Skema kerja: Scoping awal (gratis) -> Proposal & nilai investasi tetap -> Build & pratinjau -> Serah terima penuh.'
+        : 'Engagement flow: Initial scoping (free) -> Fixed proposal & milestones -> Build & preview -> Full handover.'}
+    </p>
   </div>
 </section>

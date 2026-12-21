@@ -9,9 +9,9 @@ export const servicePackages: ServicePackage[] = [
       id: 'Web Profil, Katalog & Booking WhatsApp',
       en: 'Fast Business Profile, Catalog & WA Booking'
     },
-    price: {
-      id: 'Mulai Rp 750 rb | Hosting Rp 0/bln',
-      en: 'From $50 | $0/mo Hosting'
+    engagement: {
+      id: 'Sekali Jadi | Hosting Rp 0/bln',
+      en: 'One-Time Build | $0/mo Hosting'
     },
     problem: {
       id: 'Butuh website bisnis yang cepat dibuka di HP tanpa terbebani biaya sewa server atau VPS bulanan.',
@@ -45,9 +45,9 @@ export const servicePackages: ServicePackage[] = [
       id: 'Otomasi Olah Data Excel, Sheet & Laporan PDF',
       en: 'Excel, Google Sheet & PDF Report Automation'
     },
-    price: {
-      id: 'Mulai Rp 600 rb | Sekali Jadi',
-      en: 'From $40 | One-Time Build'
+    engagement: {
+      id: 'Berbasis Scope | Sekali Jadi',
+      en: 'Scope-Based | One-Time Build'
     },
     problem: {
       id: 'Sering lembur merapikan ribuan baris Excel/CSV, mencocokkan data, atau menyusun laporan PDF berulang.',
@@ -81,9 +81,9 @@ export const servicePackages: ServicePackage[] = [
       id: 'Bot WhatsApp Bisnis, Integrasi AI & Aplikasi Lapangan Offline',
       en: 'Custom WhatsApp AI Assistant & Offline Field App'
     },
-    price: {
-      id: 'Mulai Rp 2,5 Jt | Sesuai Scope',
-      en: 'From $165 | Scope-Based'
+    engagement: {
+      id: 'Discovery & Proposal | Custom Scope',
+      en: 'Discovery & Proposal | Custom Scope'
     },
     problem: {
       id: 'Rekap order, notifikasi tim di WhatsApp, atau pendataan tim lapangan masih manual dan boros biaya langganan aplikasi per user.',
@@ -130,12 +130,12 @@ export const workflowSteps: WorkflowStep[] = [
   {
     step: '02',
     title: {
-      id: 'Sepakati Scope & Harga Pasti',
-      en: 'Agree on Clear Scope & Price'
+      id: 'Sepakati Scope & Proposal',
+      en: 'Approve Scope & Proposal'
     },
     detail: {
-      id: 'Anda mendapat rincian fitur yang dikerjakan, estimasi hari selesai, dan total biaya yang jelas di awal tanpa biaya tersembunyi.',
-      en: 'You receive exact deliverables, timeline, and fixed pricing upfront with zero hidden charges.'
+      id: 'Anda menerima rincian fitur, target waktu selesai, dan nilai investasi tetap di awal tanpa biaya tersembunyi.',
+      en: 'You receive clear deliverables, timeline, and a fixed investment proposal upfront with zero hidden charges.'
     }
   },
   {
@@ -181,8 +181,8 @@ export const faqItems: FaqItem[] = [
       en: 'How does payment work? Do I pay 100% upfront?'
     },
     answer: {
-      id: 'Tidak. Untuk paket standar, DP 50% dibayarkan saat scope disepakati dan 50% sisanya setelah hasil bisa Anda uji coba dan setujui. Untuk proyek custom, pembayaran dibagi per milestone.',
-      en: 'No. Standard packages use 50% upfront upon scope agreement and 50% after you test and approve the working deliverable. Custom builds are split by milestones.'
+      id: 'Tidak. Untuk proyek terstruktur, DP 50% dibayarkan saat scope dan proposal disepakati, lalu 50% sisanya setelah hasil bisa Anda uji coba dan setujui. Untuk sistem custom, pembayaran dibagi per milestone.',
+      en: 'No. For scoped engagements, 50% is paid upon proposal approval and 50% after you test and sign off on the working deliverable. Larger custom builds are split by milestones.'
     }
   },
   {

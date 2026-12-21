@@ -81,7 +81,7 @@ export interface ServicePackage {
   id: string;
   tier: 'starter' | 'custom';
   title: LocalizedText;
-  price: LocalizedText;
+  engagement: LocalizedText;
   problem: LocalizedText;
   deliverables: {
     id: string[];
