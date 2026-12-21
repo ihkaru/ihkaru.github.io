@@ -56,7 +56,7 @@
             href="#karya"
             class="inline-flex items-center text-sm font-medium text-[#1b4332] underline underline-offset-4 hover:text-[#143326] dark:text-[#d97757] dark:hover:text-[#e69a7e] min-h-[44px]"
           >
-            {locale === 'id' ? 'Coba karya yang sudah live & lihat rencana demo berikutnya' : 'Try live work & see upcoming demos'}
+            {locale === 'id' ? 'Coba karya yang sudah live sekarang' : 'Try live work now'}
           </a>
         </div>
       </div>

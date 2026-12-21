@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { ProjectItem, Locale } from '../types/portfolio';
-  import Badge from '../lib/components/ui/badge.svelte';
-  import { Maximize2, X, ChevronDown } from 'lucide-svelte';
+  import { Maximize2, X } from 'lucide-svelte';
 
   interface Props {
     project: ProjectItem;
@@ -67,35 +66,6 @@
         </p>
       </div>
     </div>
-  </div>
-{:else if project.placeholderSpec}
-  <!-- Clean Architectural Spec Inset (Zero Card-in-Card Nesting, Zero Raw TODO Tag) -->
-  <div class="border-l-2 border-[#9a3412] dark:border-[#d97757] pl-4 py-1 space-y-2.5">
-    <div class="flex flex-wrap items-center gap-2">
-      <Badge variant="amber">{project.placeholderSpec.badge[locale]}</Badge>
-    </div>
-
-    <p class="text-sm font-medium text-[#161513] dark:text-[#f4f0e8] leading-snug">
-      {project.placeholderSpec.headline[locale]}
-    </p>
-    <p class="text-xs text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed">
-      {project.placeholderSpec.scenario[locale]}
-    </p>
-
-    <details class="group pt-1">
-      <summary class="inline-flex items-center gap-1.5 text-xs font-mono text-[#9a3412] dark:text-[#d97757] hover:underline underline-offset-4 list-none min-h-[36px]">
-        <span>{locale === 'id' ? 'Daftar aset yang dijadwalkan' : 'Scheduled demo assets'}</span>
-        <ChevronDown class="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <ul class="mt-2 space-y-1 text-xs text-[#524d46] dark:text-[#a8a29e]">
-        {#each project.placeholderSpec.nextBuildItems[locale] as item}
-          <li class="flex items-start gap-2">
-            <span class="font-mono text-[#9a3412] dark:text-[#d97757]" aria-hidden="true">-</span>
-            <span>{item}</span>
-          </li>
-        {/each}
-      </ul>
-    </details>
   </div>
 {/if}
 
