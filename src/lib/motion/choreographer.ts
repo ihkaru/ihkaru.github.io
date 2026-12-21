@@ -48,9 +48,10 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function isInViewport(el: Element): boolean {
+function isClearlyInViewport(el: Element): boolean {
   const r = el.getBoundingClientRect();
-  return r.bottom > -20 && r.top < window.innerHeight + 20;
+  const vh = window.innerHeight;
+  return r.top < vh * 0.82 && r.bottom > vh * 0.14;
 }
 
 function isFullyOutOfView(el: Element): boolean {
@@ -170,7 +171,8 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
   let lastEmittedEnabled = enabled;
   let introOrbitDone = false;
   let pointerOrbitTriggered = false;
-  let activeObserver: IntersectionObserver | null = null;
+  let buildObserver: IntersectionObserver | null = null;
+  let flushObserver: IntersectionObserver | null = null;
   let fontsReadyPromise: Promise<void> | null = null;
   let observedRoot: HTMLElement | null = null;
 
@@ -296,21 +298,32 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     }
   }
 
+  function ownsElement(section: HTMLElement, el: Element): boolean {
+    return el.closest('[data-rv-section]') === section;
+  }
+
   function flushSectionVisuals(section: HTMLElement): void {
     section.querySelectorAll<HTMLElement>('.rv-hidden').forEach((el) => {
+      if (!ownsElement(section, el)) return;
       el.classList.remove('rv-hidden');
       el.classList.remove('rv-arrive');
     });
     section.querySelectorAll<HTMLElement>('[data-rv-resize]').forEach((el) => {
+      if (!ownsElement(section, el)) return;
       el.style.scale = '';
       el.style.transformOrigin = '';
     });
     section.querySelectorAll<HTMLElement>('[data-rv-highlight="sweep"]').forEach((el) => {
+      if (!ownsElement(section, el)) return;
       el.classList.remove('rv-unlit');
       el.classList.add('rv-lit');
     });
-    section.querySelectorAll<HTMLElement>('[data-rv-count]').forEach(revealCountFinal);
+    section.querySelectorAll<HTMLElement>('[data-rv-count]').forEach((el) => {
+      if (!ownsElement(section, el)) return;
+      revealCountFinal(el);
+    });
     section.querySelectorAll<HTMLElement>('[data-rv-type], h1, h2').forEach((el) => {
+      if (!ownsElement(section, el)) return;
       el.style.clipPath = '';
     });
     clearSectionOverlays(section);
@@ -318,13 +331,19 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
   }
 
   function collectPlan(section: HTMLElement): SectionPlan {
-    const frames = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-frame]'));
-    const counts = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-count]'));
-    const highlights = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-highlight="sweep"]'));
+    const frames = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-frame]')).filter((el) =>
+      ownsElement(section, el)
+    );
+    const counts = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-count]')).filter((el) =>
+      ownsElement(section, el)
+    );
+    const highlights = Array.from(
+      section.querySelectorAll<HTMLElement>('[data-rv-highlight="sweep"]')
+    ).filter((el) => ownsElement(section, el));
 
     const candidateLeaves = Array.from(
       section.querySelectorAll<HTMLElement>('h1, h2, [data-rv-type]')
-    );
+    ).filter((el) => ownsElement(section, el));
     const leaves: RevealLeaf[] = [];
     const seen = new Set<HTMLElement>();
 
@@ -433,7 +452,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
 
       const guideSpecs: Array<{ x: number; y: number; vertical: boolean; span: number; delay: number }> = [
         { x: innerLeft, y: 0, vertical: true, span: fullH, delay: 0 },
-        { x: innerRight, y: 0, vertical: true, span: fullH, delay: 75 }
+        { x: innerRight, y: 0, vertical: true, span: fullH, delay: 140 }
       ];
 
       const firstHeading = plan.leaves[0]?.el;
@@ -444,7 +463,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
           y: Math.max(0, hr.top - sectionRect.top),
           vertical: false,
           span: Math.max(section.offsetWidth, 240),
-          delay: 140
+          delay: 280
         });
       }
 
@@ -469,22 +488,22 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         layer.append(guideEl);
 
         const gStart = baseTime + spec.delay;
-        const gEnd = gStart + 260;
+        const gEnd = gStart + 620;
 
         scheduler.drive(gStart, gEnd, (p) => {
           const e = smoothEase(p);
           if (spec.vertical) {
-            guideEl.style.height = `${Math.round(spec.span * Math.min(e * 1.15, 1))}px`;
+            guideEl.style.height = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
           } else {
-            guideEl.style.width = `${Math.round(spec.span * Math.min(e * 1.15, 1))}px`;
+            guideEl.style.width = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
           }
           if (p >= 1) guideEl.classList.add('is-full');
         });
 
-        scheduler.at(gEnd + 950, () => {
+        scheduler.at(gEnd + 1500, () => {
           guideEl.style.opacity = '0';
         });
-        scheduler.at(gEnd + 950 + MOTION_TIMING.guideFadeMs, () => {
+        scheduler.at(gEnd + 1500 + MOTION_TIMING.guideFadeMs, () => {
           guideEl.remove();
         });
       });
@@ -495,13 +514,13 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         fx: 0.04,
         fy: 0.08
       };
-      const guideReady = handPool.moveHumanized(guideHand, guideAnchor, baseTime + 40, 20, 'cross');
-      handPool.hold(guideHand, guideReady, guideReady + 240, 'cross', true);
+      const guideReady = handPool.moveHumanized(guideHand, guideAnchor, baseTime + 80, 20, 'cross');
+      handPool.hold(guideHand, guideReady, guideReady + 540, 'cross', true);
 
       // 2. Selection frames dragged around [data-rv-frame] elements
-      let frameCursor = baseTime + 20;
+      let frameCursor = baseTime + 120;
       plan.frames.forEach((frameEl, idx) => {
-        const tStart = frameCursor + idx * 140;
+        const tStart = frameCursor + idx * 280;
         const targetPt = resolveAnchor({ kind: 'element', el: frameEl, fx: 0, fy: 0 });
         const hand = handPool.acquire(targetPt, tStart, isHero && idx === 0 ? [guideHand] : []);
         job.hands.add(hand);
@@ -509,8 +528,8 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         const tl: Anchor = { kind: 'element', el: frameEl, fx: 0, fy: 0 };
         const br: Anchor = { kind: 'element', el: frameEl, fx: 1, fy: 1 };
         const arrive = handPool.moveHumanized(hand, tl, tStart, 18, 'cross');
-        const dragStart = arrive + hesitationMs() * 0.5;
-        const dragEnd = dragStart + 360;
+        const dragStart = arrive + hesitationMs() * 0.8;
+        const dragEnd = dragStart + 680;
 
         handPool.drag(hand, br, dragStart, dragEnd, 'cross', true);
 
@@ -540,12 +559,12 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
       });
 
       // 3. Typing leaves + live selection box + optional contention clash + resize drag
-      let leafCursor = baseTime + (isHero ? 60 : 140);
-      let maxFinish = baseTime + 700;
+      let leafCursor = baseTime + (isHero ? 160 : 240);
+      let maxFinish = baseTime + 1100;
 
       plan.leaves.forEach((leaf, idx) => {
         const allowTypo = isHero && idx === 0 && leaf.chars.length > 24;
-        const maxMs = isHero && idx === 0 ? 1150 : MOTION_TIMING.plainMaxMs;
+        const maxMs = isHero && idx === 0 ? 2600 : MOTION_TIMING.plainMaxMs;
         const steps = buildTypingSchedule(
           leaf.chars,
           idx === 0 ? MOTION_TIMING.charDelayMs : MOTION_TIMING.plainCharMs,
@@ -554,7 +573,6 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         );
         const typeStart = leafCursor + idx * MOTION_TIMING.plainStaggerMs;
         const totalTypeMs = steps.at(-1)?.t ?? MOTION_TIMING.plainMinMs;
-        const typeEnd = typeStart + totalTypeMs;
 
         const leadPt = resolveAnchor({ kind: 'element', el: leaf.el, fx: 0, fy: 0.45 });
         const hand = handPool.acquire(leadPt, typeStart);
@@ -571,18 +589,18 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         if (isHero && idx === 0) {
           const rivalHand = handPool.acquire(
             resolveAnchor({ kind: 'element', el: leaf.el, fx: 0.85, fy: 0.25 }),
-            actualStart + 260,
+            actualStart + 620,
             [hand]
           );
           job.hands.add(rivalHand);
           const rivalArr = handPool.moveHumanized(
             rivalHand,
             { kind: 'element', el: leaf.el, fx: 0.92, fy: 0.22 },
-            actualStart + 280,
+            actualStart + 660,
             18,
             'arrow'
           );
-          handPool.hold(rivalHand, rivalArr, rivalArr + 260, 'arrow', true);
+          handPool.hold(rivalHand, rivalArr, rivalArr + 520, 'arrow', true);
 
           clashEl = createFrameElement('clash');
           clashEl.style.opacity = '0';
@@ -595,7 +613,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
             positionBox(clashEl, r.left - sRect.left - 6, r.top - sRect.top - 4, r.width + 12, r.height + 8);
             clashEl.style.opacity = '1';
           });
-          scheduler.at(rivalArr + 340, () => {
+          scheduler.at(rivalArr + 620, () => {
             clashEl?.remove();
           });
         }
@@ -637,7 +655,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
 
         let leafDoneAt = actualEnd;
         if (leaf.resizable) {
-          const resizeStart = actualEnd + 60;
+          const resizeStart = actualEnd + 180;
           const resizeEnd = resizeStart + MOTION_TIMING.resizeMs;
           const brAnchor: Anchor = { kind: 'element', el: leaf.el, fx: 1, fy: 1 };
           handPool.drag(hand, brAnchor, resizeStart, resizeEnd, 'resize', true);
@@ -657,15 +675,15 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
           leafDoneAt = resizeEnd;
         }
 
-        scheduler.at(leafDoneAt + 120, () => {
+        scheduler.at(leafDoneAt + 280, () => {
           textFrame?.classList.add('rv-leaving');
         });
-        scheduler.at(leafDoneAt + 120 + MOTION_TIMING.textFrameFadeMs, () => {
+        scheduler.at(leafDoneAt + 280 + MOTION_TIMING.textFrameFadeMs, () => {
           textFrame?.remove();
         });
 
-        maxFinish = Math.max(maxFinish, leafDoneAt + 240);
-        leafCursor = Math.min(leafCursor + 90, baseTime + MOTION_TIMING.plainStaggerCapMs);
+        maxFinish = Math.max(maxFinish, leafDoneAt + 420);
+        leafCursor = Math.min(leafCursor + 260, baseTime + MOTION_TIMING.plainStaggerCapMs);
       });
 
       // 4. Count-up numbers
@@ -724,6 +742,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     for (const section of observedSections) {
       flushSectionVisuals(section);
     }
+    document.querySelectorAll('.rv-slip').forEach((el) => el.remove());
     if (untypedHighlight) {
       for (const r of activeRanges) untypedHighlight.delete(r);
       activeRanges.clear();
@@ -733,8 +752,10 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
   }
 
   function disconnectObserver(): void {
-    activeObserver?.disconnect();
-    activeObserver = null;
+    buildObserver?.disconnect();
+    buildObserver = null;
+    flushObserver?.disconnect();
+    flushObserver = null;
   }
 
   function observe(root: HTMLElement): void {
@@ -750,32 +771,50 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
 
     waitFonts().then(() => {
       if (!enabled || observedRoot !== root) return;
-      activeObserver = new IntersectionObserver(
+
+      // Trigger strictly once a section enters at least 18% up from the bottom edge
+      buildObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
             const section = entry.target as HTMLElement;
-            if (entry.isIntersecting) {
-              buildSection(section);
-            } else if (sectionStates.get(section) === 'building' && isFullyOutOfView(section)) {
+            buildObserver?.unobserve(section);
+            buildSection(section);
+          }
+        },
+        { rootMargin: '0px 0px -18% 0px', threshold: 0 }
+      );
+
+      // Flush only when a still-building section leaves the actual viewport completely
+      flushObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) continue;
+            const section = entry.target as HTMLElement;
+            if (sectionStates.get(section) === 'building' && isFullyOutOfView(section)) {
               const job = sectionJobs.get(section);
               if (job) {
                 scheduler.flushJob(job);
                 sectionJobs.delete(section);
               }
               flushSectionVisuals(section);
+              flushObserver?.unobserve(section);
             }
           }
         },
-        { rootMargin: '80px 0px -4% 0px', threshold: 0.01 }
+        { rootMargin: '40px 0px 40px 0px', threshold: 0 }
       );
 
       for (const section of observedSections) {
         const state = sectionStates.get(section);
         if (state === 'done') continue;
-        if (isInViewport(section)) {
+        if (isClearlyInViewport(section)) {
           buildSection(section);
+          flushObserver.observe(section);
+        } else {
+          buildObserver.observe(section);
+          flushObserver.observe(section);
         }
-        activeObserver.observe(section);
       }
     });
   }

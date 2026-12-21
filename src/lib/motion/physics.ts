@@ -47,7 +47,7 @@ export function buildTypingSchedule(
   chars: string[],
   baseCharMs: number,
   allowTypo: boolean,
-  maxDurationMs = 1150
+  maxDurationMs = 2600
 ): TypingStep[] {
   const delayAt = (i: number): number => {
     if (chars[i] === '') return 0;
@@ -99,7 +99,7 @@ export function buildTypingSchedule(
     steps.push({ t: elapsed, n: i + 1, extra: '' });
   }
 
-  const speedFactor = Math.min(Math.max(elapsed / maxDurationMs, 1), 4.2);
+  const speedFactor = Math.min(Math.max(elapsed / maxDurationMs, 1), 2.8);
   return steps.map((s) => ({ ...s, t: s.t / speedFactor }));
 }
 

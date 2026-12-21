@@ -257,12 +257,12 @@ export class HandPool {
   }
 
   public spawnIntroOrbit(anchorEl: Element, now: number): number {
-    const duration = 1150;
+    const duration = 2100;
     const maxOrbit = window.innerWidth < 640 ? 3 : 6;
     const count = Math.min(this.idealCapacity(), maxOrbit);
     for (let i = 0; i < count; i++) {
       const radiusFactor = 0.78 + Math.random() * 0.45;
-      const speed = (0.0024 + Math.random() * 0.0014) * (i % 4 === 3 ? -1 : 1);
+      const speed = (0.0018 + Math.random() * 0.0011) * (i % 4 === 3 ? -1 : 1);
       const phase = (i / count) * Math.PI * 2 + Math.random() * 0.4;
       const getOrbitPt = (t: number): Point => {
         const rect = anchorEl.getBoundingClientRect();
@@ -275,7 +275,7 @@ export class HandPool {
       const target0 = getOrbitPt(now);
       const spread = Math.max(window.innerWidth, window.innerHeight) * 0.65;
       const startPt = { x: target0.x + Math.cos(phase) * spread, y: target0.y + Math.sin(phase) * spread };
-      const flyInMs = 360 + Math.random() * 180;
+      const flyInMs = 620 + Math.random() * 260;
       const hand = new HandActor(this.container, this.colorCursor++, startPt, now);
       this.active.push(hand);
       hand.acts.push({
@@ -292,9 +292,9 @@ export class HandPool {
         }
       });
       hand.at = { kind: 'getter', get: () => getOrbitPt(now + duration) };
-      hand.free = now + duration * 0.65;
+      hand.free = now + duration * 0.55;
     }
-    return now + 220;
+    return now + 520;
   }
 
   public tryStartPointerOrbit(now: number): void {

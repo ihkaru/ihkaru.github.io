@@ -136,7 +136,7 @@ code, pre, .font-code {
 }
 
 .rv-arrive {
-  animation: rv-arrive 0.22s ease-out both;
+  animation: rv-arrive 0.38s ease-out both;
 }
 
 [data-rv-highlight="sweep"] {
@@ -166,7 +166,7 @@ code, pre, .font-code {
 }
 
 [data-rv-highlight="sweep"].rv-lit {
-  animation: rv-sweep 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rv-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .rv-layer {
@@ -181,7 +181,7 @@ code, pre, .font-code {
   position: absolute;
   width: 1px;
   background: rgba(242, 72, 34, 0.58);
-  transition: opacity 0.52s ease;
+  transition: opacity 0.72s ease;
   will-change: opacity, height, width;
 }
 
@@ -200,7 +200,7 @@ code, pre, .font-code {
   background: rgba(13, 153, 255, 0.05);
   box-sizing: border-box;
   pointer-events: none;
-  transition: opacity 0.36s ease;
+  transition: opacity 0.58s ease;
   will-change: opacity;
 }
 
@@ -211,7 +211,7 @@ code, pre, .font-code {
 .rv-frame.rv-clash {
   border-color: var(--c-red);
   background: rgba(207, 63, 44, 0.08);
-  animation: rv-clash 0.32s ease-in-out both;
+  animation: rv-clash 0.48s ease-in-out both;
 }
 
 .rv-frame.rv-leaving {

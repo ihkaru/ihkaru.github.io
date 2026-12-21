@@ -98,7 +98,7 @@
     {/each}
 
     <!-- Tier 2: Production Systems Pending Clean Business Demo (Hairline 2-Column Dossier) -->
-    <div class="space-y-4">
+    <div data-rv-section class="space-y-4">
       <div class="font-mono text-xs font-medium text-[#524d46] dark:text-[#a8a29e]">
         {locale === 'id'
           ? 'Sistem produksi (demo bisnis sedang disiapkan)'
