@@ -18,7 +18,7 @@
   );
 </script>
 
-<section id="karya" class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
+<section id="karya" data-rv-section class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-14">
     <!-- Section Heading -->
     <div class="max-w-2xl space-y-2.5">
@@ -39,7 +39,7 @@
 
     <!-- Tier 1: Live Spotlights (Rekap Cepat & Research Bench) -->
     {#each liveProjects as liveProject (liveProject.id)}
-      <div class="rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 sm:p-8 dark:border-[#2e2a26] dark:bg-[#1a1816]">
+      <div data-rv-frame class="rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 sm:p-8 dark:border-[#2e2a26] dark:bg-[#1a1816]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-4">
             <div class="flex flex-wrap items-center gap-3">
@@ -107,7 +107,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 border-y border-[#d6cfc2] dark:border-[#2e2a26] md:divide-x divide-y md:divide-y-0 divide-[#d6cfc2] dark:divide-[#2e2a26]">
         {#each preparingProjects as project, idx (project.id)}
-          <div class={`flex flex-col justify-between py-7 space-y-5 ${idx === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
+          <div data-rv-frame class={`flex flex-col justify-between py-7 space-y-5 ${idx === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
             <div class="space-y-4">
               <div class="space-y-1.5">
                 <h3 class="font-display text-2xl font-medium text-[#161513] dark:text-[#f4f0e8]">

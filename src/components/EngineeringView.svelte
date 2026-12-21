@@ -28,7 +28,7 @@
   );
 </script>
 
-<section class="py-10 sm:py-14 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
+<section data-rv-section data-rv-hero class="py-10 sm:py-14 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
     <!-- Top Return Bar & Technical Header -->
     <div class="space-y-6">
@@ -46,7 +46,7 @@
           <div class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] font-medium">
             Systems Engineering Mode
           </div>
-          <h1 class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8]">
+          <h1 data-rv-resize class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8]">
             {locale === 'id'
               ? 'Arsitektur Sistem, Rust & Otomasi Skala Produksi'
               : 'Systems Architecture, Rust & Production Automation'}
@@ -95,6 +95,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {#each filtered as project (project.id)}
           <article
+            data-rv-frame
             class="flex flex-col justify-between rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 space-y-5 dark:border-[#2e2a26] dark:bg-[#1a1816]"
           >
             <div class="space-y-4">

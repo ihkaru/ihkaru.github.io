@@ -15,7 +15,7 @@
   }
 </script>
 
-<section id="alur" class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
+<section id="alur" data-rv-section class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <!-- Left: 4-Step Typographic Process -->
@@ -29,7 +29,7 @@
           </h2>
         </div>
 
-        <ol class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+        <ol data-rv-frame class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
           {#each workflowSteps as item (item.step)}
             <li class="py-4 flex items-start gap-4">
               <span class="font-mono text-xs font-semibold text-[#9a3412] dark:text-[#d97757] shrink-0 pt-1">
@@ -59,7 +59,7 @@
           </h2>
         </div>
 
-        <div class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+        <div data-rv-frame class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
           {#each faqItems as faq (faq.id)}
             {@const isOpen = openFaqId === faq.id}
             <div>

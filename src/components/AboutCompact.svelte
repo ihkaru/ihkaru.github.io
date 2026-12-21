@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Locale } from '../types/portfolio';
+  import CountNumber from './atoms/CountNumber.svelte';
   import { MessageSquare, Mail, Linkedin, Github } from 'lucide-svelte';
 
   interface Props {
@@ -10,7 +11,7 @@
   let { locale, onOpenEngineering }: Props = $props();
 </script>
 
-<section id="tentang" class="py-12 sm:py-16">
+<section id="tentang" data-rv-section class="py-12 sm:py-16">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-7 space-y-4">
@@ -21,9 +22,15 @@
           Ihza Fikri Zaki Karunia
         </h2>
         <p class="text-sm sm:text-base text-[#524d46] dark:text-[#a8a29e] font-reading leading-relaxed max-w-xl">
-          {locale === 'id'
-            ? 'Lulusan D-IV Statistika Komputasi (2018-2022) dengan pengalaman lebih dari 3 tahun merancang sistem pengolahan data, aplikasi web hemat sumber daya, dan otomasi WhatsApp. Fokus utama saya adalah memastikan sistem yang dibuat ringan di HP dan tidak membebani biaya operasional bulanan Anda.'
-            : 'Applied Statistics & Computing graduate (2018-2022) with 3+ years of experience building data processing pipelines, lightweight web applications, and WhatsApp automation. My focus is shipping systems that stay fast on mobile and keep monthly server costs near zero.'}
+          {#if locale === 'id'}
+            Lulusan D-IV Statistika Komputasi (2018-2022) dengan pengalaman lebih dari
+            <CountNumber value={3} suffix=" tahun" class="font-semibold text-[#161513] dark:text-[#f4f0e8]" />
+            merancang sistem pengolahan data, aplikasi web hemat sumber daya, dan otomasi WhatsApp. Fokus utama saya adalah memastikan sistem yang dibuat ringan di HP dan tidak membebani biaya operasional bulanan Anda.
+          {:else}
+            Applied Statistics & Computing graduate (2018-2022) with
+            <CountNumber value={3} suffix="+ years" class="font-semibold text-[#161513] dark:text-[#f4f0e8]" />
+            of experience building data processing pipelines, lightweight web applications, and WhatsApp automation. My focus is shipping systems that stay fast on mobile and keep monthly server costs near zero.
+          {/if}
         </p>
 
         <div class="pt-1">
@@ -39,7 +46,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+      <div data-rv-frame class="lg:col-span-5 divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
         <a
           href="https://wa.me/6289625345646"
           target="_blank"

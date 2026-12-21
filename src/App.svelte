@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Locale, ProjectItem, SiteView, ThemeMode } from './types/portfolio';
+  import type { ChoreographyStatus } from './lib/motion/types';
   import { projects } from './data/projects';
   import Navbar from './components/Navbar.svelte';
   import MobileDrawer from './components/MobileDrawer.svelte';
@@ -12,12 +13,33 @@
   import EngineeringView from './components/EngineeringView.svelte';
   import ProjectModal from './components/ProjectModal.svelte';
   import Footer from './components/Footer.svelte';
+  import LiveBuildStage from './components/organisms/LiveBuildStage.svelte';
+  import BuildReplayDock from './components/organisms/BuildReplayDock.svelte';
 
   let locale = $state<Locale>('id');
   let theme = $state<ThemeMode>('light');
   let activeView = $state<SiteView>('services');
   let selectedProject = $state<ProjectItem | null>(null);
   let isMobileDrawerOpen = $state(false);
+  let motionEnabled = $state(true);
+  let replaySignal = $state(0);
+  let activeHands = $state(0);
+
+  function handleMotionStatus(status: ChoreographyStatus) {
+    activeHands = status.activeHands;
+    if (status.reducedMotion && motionEnabled && status.enabled === false) {
+      motionEnabled = false;
+    }
+  }
+
+  function replayBuildAnimation() {
+    motionEnabled = true;
+    replaySignal += 1;
+  }
+
+  function toggleMotionEnabled() {
+    motionEnabled = !motionEnabled;
+  }
 
   function toggleLocale() {
     locale = locale === 'id' ? 'en' : 'id';
@@ -135,23 +157,38 @@
     </div>
   {/if}
 
-  <main id="main-content" class="flex-grow">
-    {#if activeView === 'services'}
-      <Hero {locale} />
-      <ServicePackages {locale} onOpenModal={openModal} />
-      <ShowcaseSection {locale} onOpenModal={openModal} />
-      <WorkflowFaqSection {locale} />
-      <AboutCompact {locale} onOpenEngineering={() => selectView('engineering')} />
-    {:else}
-      <EngineeringView
-        {locale}
-        onBackToServices={() => selectView('services')}
-        onOpenModal={openModal}
-      />
-    {/if}
-  </main>
+  <LiveBuildStage
+    viewKey={activeView}
+    enabled={motionEnabled}
+    {replaySignal}
+    onStatusChange={handleMotionStatus}
+  >
+    <main id="main-content" class="flex-grow">
+      {#if activeView === 'services'}
+        <Hero {locale} />
+        <ServicePackages {locale} onOpenModal={openModal} />
+        <ShowcaseSection {locale} onOpenModal={openModal} />
+        <WorkflowFaqSection {locale} />
+        <AboutCompact {locale} onOpenEngineering={() => selectView('engineering')} />
+      {:else}
+        <EngineeringView
+          {locale}
+          onBackToServices={() => selectView('services')}
+          onOpenModal={openModal}
+        />
+      {/if}
+    </main>
+  </LiveBuildStage>
 
   <Footer {locale} {activeView} onSelectView={selectView} />
+
+  <BuildReplayDock
+    {locale}
+    enabled={motionEnabled}
+    {activeHands}
+    onReplay={replayBuildAnimation}
+    onToggleEnabled={toggleMotionEnabled}
+  />
 
   <ProjectModal project={selectedProject} {locale} onClose={closeModal} />
 </div>

@@ -21,7 +21,7 @@
   }
 </script>
 
-<section id="layanan" class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
+<section id="layanan" data-rv-section class="py-12 sm:py-16 border-b border-[#d6cfc2] dark:border-[#2e2a26]">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
     <div class="max-w-2xl space-y-2.5">
       <div class="font-mono text-xs text-[#9a3412] dark:text-[#d97757] font-medium">
@@ -43,6 +43,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 border-y border-[#d6cfc2] dark:border-[#2e2a26] md:divide-x divide-y md:divide-y-0 divide-[#d6cfc2] dark:divide-[#2e2a26]">
       {#each starterPackages as pkg, idx (pkg.id)}
         <div
+          data-rv-frame
           class={`flex flex-col justify-between py-7 space-y-6 ${
             idx === 0 ? 'md:pr-8' : 'md:pl-8'
           }`}
@@ -101,7 +102,7 @@
 
     <!-- Band 2: Inverted High-Contrast Custom Editorial Band -->
     {#if customPackage}
-      <div class="rounded-md bg-[#161513] text-[#f4f0e8] p-6 sm:p-8 dark:bg-[#1e1b18] dark:border dark:border-[#332f2a]">
+      <div data-rv-frame class="rounded-md bg-[#161513] text-[#f4f0e8] p-6 sm:p-8 dark:bg-[#1e1b18] dark:border dark:border-[#332f2a]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-3">

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Locale, SiteView, ThemeMode } from '../types/portfolio';
   import { cn } from '../lib/utils';
+  import BrandWordmark from './molecules/BrandWordmark.svelte';
   import { Sun, Moon, Menu, MessageSquare } from 'lucide-svelte';
 
   interface Props {
@@ -43,9 +44,9 @@
         onSelectView('services');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }}
-      class="flex items-baseline font-display text-2xl font-medium tracking-tight text-[#161513] dark:text-[#f4f0e8] hover:text-[#1b4332] dark:hover:text-[#d97757] transition-colors min-h-[44px] py-2"
+      class="flex items-baseline text-2xl text-[#161513] dark:text-[#f4f0e8] hover:text-[#1b4332] dark:hover:text-[#d97757] transition-colors min-h-[44px] py-2"
     >
-      <span>ihkaru</span><span class="text-[#9a3412] dark:text-[#d97757]">.</span>
+      <BrandWordmark class="text-2xl" />
     </a>
 
     <!-- View Mode Switcher (Clean Typographic Tabs) -->
