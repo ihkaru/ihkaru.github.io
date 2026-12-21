@@ -6,12 +6,14 @@
   import Navbar from './components/Navbar.svelte';
   import MobileDrawer from './components/MobileDrawer.svelte';
   import Hero from './components/Hero.svelte';
+  import ManualOpsSection from './components/ManualOpsSection.svelte';
   import ServicePackages from './components/ServicePackages.svelte';
   import ShowcaseSection from './components/ShowcaseSection.svelte';
   import WorkflowFaqSection from './components/WorkflowFaqSection.svelte';
   import AboutCompact from './components/AboutCompact.svelte';
   import EngineeringView from './components/EngineeringView.svelte';
   import ProjectModal from './components/ProjectModal.svelte';
+  import LiveDemoModal, { type LiveDemoTarget } from './components/LiveDemoModal.svelte';
   import Footer from './components/Footer.svelte';
   import LiveBuildStage from './components/organisms/LiveBuildStage.svelte';
   import BuildReplayDock from './components/organisms/BuildReplayDock.svelte';
@@ -20,6 +22,7 @@
   let theme = $state<ThemeMode>('light');
   let activeView = $state<SiteView>('services');
   let selectedProject = $state<ProjectItem | null>(null);
+  let activeLiveDemo = $state<LiveDemoTarget | null>(null);
   let isMobileDrawerOpen = $state(false);
   let motionEnabled = $state(true);
   let replaySignal = $state(0);
@@ -166,8 +169,13 @@
     <main id="main-content" class="flex-grow">
       {#if activeView === 'services'}
         <Hero {locale} />
+        <ManualOpsSection {locale} />
         <ServicePackages {locale} onOpenModal={openModal} />
-        <ShowcaseSection {locale} onOpenModal={openModal} />
+        <ShowcaseSection
+          {locale}
+          onOpenModal={openModal}
+          onOpenLiveDemo={(demo) => (activeLiveDemo = demo)}
+        />
         <WorkflowFaqSection {locale} />
         <AboutCompact {locale} onOpenEngineering={() => selectView('engineering')} />
       {:else}
@@ -191,4 +199,5 @@
   />
 
   <ProjectModal project={selectedProject} {locale} onClose={closeModal} />
+  <LiveDemoModal demo={activeLiveDemo} {locale} onClose={() => (activeLiveDemo = null)} />
 </div>

@@ -68,6 +68,72 @@ export const projects: ProjectItem[] = [
     ]
   },
   {
+    id: 'booking-ku',
+    slug: 'booking-ku',
+    title: {
+      id: 'BookingKu: Katalog & Reservasi WhatsApp Multi-Usaha',
+      en: 'BookingKu: Multi-Vertical Catalog & WA Booking'
+    },
+    iconKey: 'calendar',
+    subtitle: {
+      id: 'Satu mesin web statis Rp 0 hosting untuk katalog layanan, jadwal anti-bentrok, antrean lokal, dan pesan WhatsApp otomatis lintas bidang usaha.',
+      en: 'One zero-hosting static web engine for service catalogs, conflict-free scheduling, local queue management, and pre-filled WhatsApp bookings.'
+    },
+    category: 'web-tool',
+    audience: 'both',
+    status: 'live',
+    priority: 2,
+    repoUrl: 'https://github.com/ihkaru/ihkaru.github.io',
+    liveUrl: 'https://ihkaru.github.io/tools/booking-jasa/?preset=klinik',
+    techStack: ['Svelte 5 Runes', 'TypeScript', 'Tailwind v4', 'localStorage Queue', 'GitHub Pages'],
+    businessImpact: {
+      id: 'Satu arsitektur inti yang langsung siap dipakai untuk klinik, studio/barbershop, dan laundry. Pelanggan memilih slot kosong sendiri lalu pesan masuk ke WhatsApp admin sudah rapi terformat.',
+      en: 'One reusable core ready for clinics, studios/barbershops, and laundries. Customers pick open slots themselves and send cleanly formatted WhatsApp booking messages.'
+    },
+    screenshots: [
+      {
+        src: '/screenshots/booking-jasa-web.png',
+        caption: {
+          id: 'Tampilan aktif BookingKu (ihkaru.github.io/tools/booking-jasa/) dengan switcher preset Klinik, Studio, dan Laundry serta kunci slot otomatis.',
+          en: 'Live BookingKu UI (ihkaru.github.io/tools/booking-jasa/) featuring Clinic, Studio, and Laundry presets with automatic slot locking.'
+        }
+      }
+    ],
+    metrics: [
+      { label: 'Preset Usaha', value: '3 Bidang', description: 'Klinik, Studio, Laundry from 1 engine' },
+      { label: 'Hosting', value: 'Rp 0 / bln', description: 'Static GitHub Pages delivery' },
+      { label: 'Antrean', value: 'Anti-Bentrok', description: 'Browser localStorage slot locking' }
+    ],
+    highlights: {
+      id: [
+        'Tiga skenario bisnis nyata (Klinik, Studio/Barbershop, Laundry) dalam satu basis kode modular.',
+        'Pencarian cepat, filter kategori, hitung subtotal durasi & harga otomatis, dan penguncian slot terisi.',
+        'Pratinjau format pesan WhatsApp real-time + tombol salin + kirim langsung ke nomor admin.',
+        'Panel antrean lokal untuk mengubah status (Menunggu, Terkonfirmasi, Selesai) tanpa backend.'
+      ],
+      en: [
+        'Three real Indonesian business presets (Clinic, Studio/Barbershop, Laundry) from one modular codebase.',
+        'Instant search, category filters, automatic price & duration rollup, and occupied slot locking.',
+        'Live WhatsApp message preview with one-click copy and direct dispatch.',
+        'Local admin queue panel for cycling booking statuses without any server.'
+      ]
+    },
+    problemStatement: {
+      id: 'Banyak klinik kecil, studio jasa, dan laundry menerima reservasi langsung lewat chat tanpa struktur sehingga admin kewalahan menyalin data dan jadwal sering bentrok.',
+      en: 'Small clinics, service studios, and laundries take unstructured bookings over chat, causing manual copy-paste fatigue and double-booked slots.'
+    },
+    architectureSolution: {
+      id: 'Arsitektur berbasis preset data (VERTICAL_PRESETS) dengan fungsi murni teruji unit test, manajemen state Svelte 5 runes, dan persistensi localStorage agar dapat di-hosting gratis tanpa server.',
+      en: 'Preset-driven architecture (VERTICAL_PRESETS) backed by unit-tested pure helpers, Svelte 5 runes state, and localStorage persistence for zero-cost static hosting.'
+    },
+    architectureFlow: [
+      { step: '01 Preset', title: 'Vertical Config', detail: 'Memuat katalog, jam operasional, dan label sesuai jenis usaha.' },
+      { step: '02 Filter', title: 'Catalog Selection', detail: 'Cari layanan, pilih multi-item, hitung estimasi harga & durasi.' },
+      { step: '03 Lock', title: 'Slot Validation', detail: 'Cek slot terisi di localStorage dan validasi form sebelum simpan.' },
+      { step: '04 Dispatch', title: 'WA & Queue', detail: 'Simpan ke antrean admin lokal dan buka pesan WhatsApp terformat.' }
+    ]
+  },
+  {
     id: 'research-bench',
     slug: 'research-bench',
     title: {
@@ -82,7 +148,7 @@ export const projects: ProjectItem[] = [
     category: 'web-tool',
     audience: 'both',
     status: 'live',
-    priority: 2,
+    priority: 3,
     repoUrl: 'https://github.com/ihkaru/research-bench',
     liveUrl: 'https://ihkaru.github.io/research-bench/',
     techStack: ['Svelte 5 Runes', 'TypeScript', 'Bun', 'JSONL Git-as-DB', 'GitHub Pages'],

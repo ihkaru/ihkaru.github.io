@@ -29,11 +29,15 @@ export const servicePackages: ServicePackage[] = [
         'Deployed on GitHub or Cloudflare Pages ($0/month server bill)'
       ]
     },
-    proofProjectIds: ['research-bench'],
+    proofProjectIds: ['booking-ku', 'research-bench'],
     proofLabels: [
       {
-        id: 'Coba Bukti Web Rp 0 Hosting: Research Bench',
-        en: 'Try Live $0-Hosting Proof: Research Bench'
+        id: 'Coba Demo Booking WA Multi-Usaha: BookingKu',
+        en: 'Try Multi-Vertical WA Booking: BookingKu'
+      },
+      {
+        id: 'Coba Web Rp 0 Hosting: Research Bench',
+        en: 'Try $0-Hosting Catalog: Research Bench'
       }
     ]
   },

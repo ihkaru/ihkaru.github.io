@@ -160,10 +160,20 @@
       </div>
     {/if}
 
-    <p class="pt-2 border-t border-[#d6cfc2] dark:border-[#2e2a26] font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
-      {locale === 'id'
-        ? 'Skema kerja: Scoping awal (gratis) -> Proposal & nilai investasi tetap -> Build & pratinjau -> Serah terima penuh.'
-        : 'Engagement flow: Initial scoping (free) -> Fixed proposal & milestones -> Build & preview -> Full handover.'}
-    </p>
+    <div class="pt-4 border-t border-[#d6cfc2] dark:border-[#2e2a26] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
+        {locale === 'id'
+          ? 'Skema kerja: Scoping awal (gratis) -> Proposal & nilai investasi tetap -> Build & pratinjau -> Serah terima penuh.'
+          : 'Engagement flow: Initial scoping (free) -> Fixed proposal & milestones -> Build & preview -> Full handover.'}
+      </p>
+      <a
+        href="https://wa.me/6289625345646?text=Halo%20Ihza%2C%20saya%20mau%20minta%20audit%20singkat%20alur%20kerja%20manual%20saya."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-mono text-xs font-semibold text-[#1b4332] underline underline-offset-4 hover:text-[#143326] dark:text-[#d97757] shrink-0 min-h-[44px] inline-flex items-center"
+      >
+        {locale === 'id' ? 'Atau kirim 1 contoh file untuk audit gratis' : 'Or send 1 sample file for a free audit'}
+      </a>
+    </div>
   </div>
 </section>

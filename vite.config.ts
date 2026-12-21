@@ -13,7 +13,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.src.html',
-        rekapCsv: 'tools/rekap-csv/index.src.html'
+        rekapCsv: 'tools/rekap-csv/index.src.html',
+        bookingJasa: 'tools/booking-jasa/index.src.html'
       }
     }
   }

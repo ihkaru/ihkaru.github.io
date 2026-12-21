@@ -15,11 +15,13 @@ if (!existsSync(dist)) {
 copyFileSync(join(dist, 'index.src.html'), join(root, 'index.html'));
 copyFileSync(join(dist, 'index.src.html'), join(root, '404.html'));
 
-// 2. Copy compiled tools/rekap-csv/index.src.html -> tools/rekap-csv/index.html
-const distRekapHtml = join(dist, 'tools', 'rekap-csv', 'index.src.html');
-if (existsSync(distRekapHtml)) {
-  mkdirSync(join(root, 'tools', 'rekap-csv'), { recursive: true });
-  copyFileSync(distRekapHtml, join(root, 'tools', 'rekap-csv', 'index.html'));
+// 2. Copy compiled tool entrypoints -> tools/<name>/index.html
+for (const toolName of ['rekap-csv', 'booking-jasa']) {
+  const distToolHtml = join(dist, 'tools', toolName, 'index.src.html');
+  if (existsSync(distToolHtml)) {
+    mkdirSync(join(root, 'tools', toolName), { recursive: true });
+    copyFileSync(distToolHtml, join(root, 'tools', toolName, 'index.html'));
+  }
 }
 
 // 3. Clean old assets

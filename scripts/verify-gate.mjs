@@ -67,6 +67,7 @@ if (existsSync(viteConfigPath)) {
   const viteCfg = readFileSync(viteConfigPath, 'utf-8');
   assert(viteCfg.includes("main: 'index.src.html'"), "vite.config.ts explicitly sets rollup input to 'index.src.html'");
   assert(viteCfg.includes("rekapCsv: 'tools/rekap-csv/index.src.html'"), "vite.config.ts includes 'rekapCsv' entrypoint");
+  assert(viteCfg.includes("bookingJasa: 'tools/booking-jasa/index.src.html'"), "vite.config.ts includes 'bookingJasa' entrypoint");
 }
 
 const rekapSrcPath = join(ROOT_DIR, 'tools', 'rekap-csv', 'index.src.html');
@@ -75,6 +76,14 @@ if (existsSync(rekapSrcPath)) {
   const rekapHtml = readFileSync(rekapSrcPath, 'utf-8');
   assert(rekapHtml.includes('src="/src/tools/rekap-csv/main.ts"'), 'rekap-csv index.src.html points to /src/tools/rekap-csv/main.ts');
   assert(!rekapHtml.includes('Space+Mono'), 'rekap-csv index.src.html does not load Space Mono');
+}
+
+const bookingSrcPath = join(ROOT_DIR, 'tools', 'booking-jasa', 'index.src.html');
+assert(existsSync(bookingSrcPath), 'tools/booking-jasa/index.src.html exists as tool entrypoint');
+if (existsSync(bookingSrcPath)) {
+  const bookingHtml = readFileSync(bookingSrcPath, 'utf-8');
+  assert(bookingHtml.includes('src="/src/tools/booking-jasa/main.ts"'), 'booking-jasa index.src.html points to /src/tools/booking-jasa/main.ts');
+  assert(!bookingHtml.includes('Space+Mono'), 'booking-jasa index.src.html does not load Space Mono');
 }
 
 // 2. Curated Projects + Planned Demo Placeholders Invariant
@@ -123,7 +132,8 @@ function walk(dir) {
 const allSourceFiles = walk(ROOT_DIR);
 const appSourceFiles = walk(join(ROOT_DIR, 'src'))
   .concat(existsSync(indexSrcPath) ? [indexSrcPath] : [])
-  .concat(existsSync(rekapSrcPath) ? [rekapSrcPath] : []);
+  .concat(existsSync(rekapSrcPath) ? [rekapSrcPath] : [])
+  .concat(existsSync(bookingSrcPath) ? [bookingSrcPath] : []);
 
 // Zero-Emoticon check
 let emojiViolations = [];
@@ -186,14 +196,15 @@ for (const dirName of ['public/screenshots', 'screenshots']) {
     }
     assert(existsSync(join(dirPath, 'research-bench-list.png')), `Verified live screenshot exists: ${dirName}/research-bench-list.png`);
     assert(existsSync(join(dirPath, 'rekap-cepat-web.png')), `Verified live screenshot exists: ${dirName}/rekap-cepat-web.png`);
+    assert(existsSync(join(dirPath, 'booking-jasa-web.png')), `Verified live screenshot exists: ${dirName}/booking-jasa-web.png`);
   }
 }
 
 // 5. Scan own entry bundles for Zero-Emoticon, Zero-Leak, & clean copy
 const assetsDir = join(ROOT_DIR, 'assets');
 if (existsSync(assetsDir)) {
-  const jsBundles = readdirSync(assetsDir).filter((f) => f.endsWith('.js') && (f.startsWith('main-') || f.startsWith('rekapCsv-')));
-  assert(jsBundles.length >= 2, `Compiled entry JS bundles found in assets/ (${jsBundles.join(', ')})`);
+  const jsBundles = readdirSync(assetsDir).filter((f) => f.endsWith('.js') && (f.startsWith('main-') || f.startsWith('rekapCsv-') || f.startsWith('bookingJasa-')));
+  assert(jsBundles.length >= 3, `Compiled entry JS bundles found in assets/ (${jsBundles.join(', ')})`);
   for (const bundle of jsBundles) {
     const content = readFileSync(join(assetsDir, bundle), 'utf-8');
     assert(!EMOJI_REGEX.test(content), `Compiled bundle assets/${bundle} contains 0 emojis`);
@@ -210,6 +221,7 @@ const notFoundPath = join(ROOT_DIR, '404.html');
 assert(existsSync(indexHtmlPath), 'index.html exists for GitHub Pages root serving');
 assert(existsSync(notFoundPath), '404.html exists for client-side routing fallback');
 assert(existsSync(join(ROOT_DIR, 'tools', 'rekap-csv', 'index.html')), 'tools/rekap-csv/index.html exists for GitHub Pages serving');
+assert(existsSync(join(ROOT_DIR, 'tools', 'booking-jasa', 'index.html')), 'tools/booking-jasa/index.html exists for GitHub Pages serving');
 if (existsSync(indexHtmlPath)) {
   const indexHtml = readFileSync(indexHtmlPath, 'utf-8');
   assert(indexHtml.includes('/assets/main-'), 'index.html points to production compiled /assets/main-*.js');
