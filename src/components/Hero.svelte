@@ -30,8 +30,9 @@
             : 'I help business owners and small teams replace slow manual spreadsheet recaps with fast web tools and reliable WhatsApp automation.'}
         </p>
 
-        <div data-rv-frame class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
+            data-rv-frame
             href="#layanan"
             class="inline-flex items-center justify-center rounded-md bg-[#1b4332] px-5 py-3 text-sm font-semibold text-white hover:bg-[#143326] dark:bg-[#d97757] dark:text-[#121110] dark:hover:bg-[#e68767] transition-colors min-h-[44px]"
           >
@@ -39,6 +40,7 @@
           </a>
 
           <a
+            data-rv-frame
             href="https://wa.me/6289625345646?text=Halo%20Ihza%2C%20saya%20mau%20konsultasi%20soal%20pembuatan%20web%2Fotomasi%20data."
             target="_blank"
             rel="noopener noreferrer"
@@ -63,6 +65,7 @@
       <div class="lg:col-span-4 flex justify-center lg:justify-end">
         <figure data-rv-frame data-rv-orbit class="w-full max-w-[272px] border border-[#d6cfc2] bg-[#faf8f3] p-2.5 rounded-sm dark:border-[#2e2a26] dark:bg-[#1a1816]">
           <img
+            data-rv-frame
             src="/profile.jpg"
             alt="Ihza Fikri Zaki Karunia"
             width="252"
@@ -71,7 +74,7 @@
             loading="eager"
             class="w-full aspect-square rounded-[2px] object-cover object-top bg-[#ebe5da] dark:bg-[#121110]"
           />
-          <figcaption class="mt-3 pt-2.5 border-t border-[#d6cfc2] dark:border-[#2e2a26] space-y-0.5">
+          <figcaption data-rv-frame class="mt-3 pt-2.5 border-t border-[#d6cfc2] dark:border-[#2e2a26] space-y-0.5">
             <div class="text-sm font-semibold text-[#161513] dark:text-[#f4f0e8]">
               Ihza Fikri Zaki Karunia
             </div>

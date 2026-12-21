@@ -99,10 +99,10 @@
             class="flex flex-col justify-between rounded-md border border-[#d6cfc2] bg-[#faf8f3] p-6 space-y-5 dark:border-[#2e2a26] dark:bg-[#1a1816]"
           >
             <div class="space-y-4">
-              <AppVisualPreview {project} {locale} isModal={false} />
+              <div data-rv-frame><AppVisualPreview {project} {locale} isModal={false} /></div>
 
               <div class="flex items-center justify-between gap-2">
-                <Badge variant="outline">{project.category.toUpperCase()}</Badge>
+                <div data-rv-frame><Badge variant="outline">{project.category.toUpperCase()}</Badge></div>
                 <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">0{project.priority}</span>
               </div>
 
@@ -115,7 +115,7 @@
                 </p>
               </div>
 
-              <div class="grid grid-cols-3 gap-2 border-y border-[#d6cfc2] py-3 dark:border-[#2e2a26]">
+              <div data-rv-frame class="grid grid-cols-3 gap-2 border-y border-[#d6cfc2] py-3 dark:border-[#2e2a26]">
                 {#each project.metrics as metric}
                   <div class="space-y-0.5 min-w-0">
                     <div class="font-mono text-[10px] text-[#524d46] dark:text-[#a8a29e] truncate">{metric.label}</div>

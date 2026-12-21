@@ -51,7 +51,7 @@ function prefersReducedMotion(): boolean {
 function isClearlyInViewport(el: Element): boolean {
   const r = el.getBoundingClientRect();
   const vh = window.innerHeight;
-  return r.top < vh * 0.82 && r.bottom > vh * 0.14;
+  return r.height > 0 && r.top < vh * 0.86 && r.bottom > vh * 0.08;
 }
 
 function isFullyOutOfView(el: Element): boolean {
@@ -135,6 +135,24 @@ function positionBox(el: HTMLElement, x: number, y: number, w: number, h: number
   }
 }
 
+function frameDragDuration(width: number, height: number): number {
+  const diag = Math.hypot(Math.max(width, 20), Math.max(height, 20));
+  return Math.min(Math.max(220 + 115 * Math.log2(diag / 24 + 1), 280), 680);
+}
+
+function isHiddenByClosedDetails(el: HTMLElement): boolean {
+  const details = el.closest('details:not([open])');
+  if (!details) return false;
+  const summary = details.querySelector(':scope > summary');
+  return !(summary && summary.contains(el));
+}
+
+function shouldFrameLeaf(el: HTMLElement, charCount: number): boolean {
+  if (el.matches('h1, h2, h3, h4, p, blockquote, figcaption, [data-rv-frame-text]')) return true;
+  if (el.closest('[data-rv-frame]') && charCount >= 18) return true;
+  return charCount >= 26;
+}
+
 export interface ChoreographerOptions {
   handsLayer: HTMLElement;
   onStatusChange?: (status: ChoreographyStatus) => void;
@@ -149,6 +167,15 @@ export interface Choreographer {
   handlePointerMove: (x: number, y: number) => void;
   getStatus: () => ChoreographyStatus;
   destroy: () => void;
+}
+
+interface BuildUnit {
+  id: string;
+  section: HTMLElement;
+  target: HTMLElement;
+  isSectionHead: boolean;
+  isHero: boolean;
+  plan: SectionPlan;
 }
 
 export function createChoreographer(options: ChoreographerOptions): Choreographer {
@@ -176,13 +203,16 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
   let fontsReadyPromise: Promise<void> | null = null;
   let observedRoot: HTMLElement | null = null;
 
-  const sectionJobs = new Map<HTMLElement, BuildJob>();
-  const sectionStates = new Map<HTMLElement, 'pending' | 'building' | 'done'>();
+  const unitJobs = new Map<HTMLElement, BuildJob>();
+  const unitStates = new Map<HTMLElement, 'pending' | 'building' | 'done'>();
+  const unitMap = new Map<HTMLElement, BuildUnit>();
   const sectionLayers = new Map<HTMLElement, HTMLElement>();
+  const sectionGuided = new Set<HTMLElement>();
   const leafSliceMap = new WeakMap<RevealLeaf, TextNodeSlice[]>();
   const leafSlipMap = new WeakMap<RevealLeaf, HTMLSpanElement>();
   const activeRanges = new Set<Range>();
   let observedSections: HTMLElement[] = [];
+  let observedTargets: HTMLElement[] = [];
 
   function emitStatus(): void {
     const count = handPool.active.length;
@@ -226,6 +256,11 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
       layer.remove();
       sectionLayers.delete(section);
     }
+    sectionGuided.delete(section);
+  }
+
+  function ownsElement(section: HTMLElement, el: Element): boolean {
+    return el.closest('[data-rv-section]') === section;
   }
 
   function revealLeafFinal(leaf: RevealLeaf): void {
@@ -298,15 +333,26 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     }
   }
 
-  function ownsElement(section: HTMLElement, el: Element): boolean {
-    return el.closest('[data-rv-section]') === section;
+  function flushPlanVisuals(plan: SectionPlan): void {
+    for (const f of plan.frames) {
+      f.classList.remove('rv-hidden', 'rv-arrive');
+    }
+    for (const hl of plan.highlights) {
+      hl.classList.remove('rv-unlit');
+      hl.classList.add('rv-lit');
+    }
+    for (const c of plan.counts) {
+      revealCountFinal(c);
+    }
+    for (const leaf of plan.leaves) {
+      revealLeafFinal(leaf);
+    }
   }
 
   function flushSectionVisuals(section: HTMLElement): void {
     section.querySelectorAll<HTMLElement>('.rv-hidden').forEach((el) => {
       if (!ownsElement(section, el)) return;
-      el.classList.remove('rv-hidden');
-      el.classList.remove('rv-arrive');
+      el.classList.remove('rv-hidden', 'rv-arrive');
     });
     section.querySelectorAll<HTMLElement>('[data-rv-resize]').forEach((el) => {
       if (!ownsElement(section, el)) return;
@@ -322,15 +368,14 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
       if (!ownsElement(section, el)) return;
       revealCountFinal(el);
     });
-    section.querySelectorAll<HTMLElement>('[data-rv-type], h1, h2').forEach((el) => {
+    section.querySelectorAll<HTMLElement>('[data-rv-type], h1, h2, h3, h4, p, li, a, button, span, figcaption').forEach((el) => {
       if (!ownsElement(section, el)) return;
       el.style.clipPath = '';
     });
     clearSectionOverlays(section);
-    sectionStates.set(section, 'done');
   }
 
-  function collectPlan(section: HTMLElement): SectionPlan {
+  function collectFullSectionPlan(section: HTMLElement): SectionPlan {
     const frames = Array.from(section.querySelectorAll<HTMLElement>('[data-rv-frame]')).filter((el) =>
       ownsElement(section, el)
     );
@@ -341,18 +386,29 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
       section.querySelectorAll<HTMLElement>('[data-rv-highlight="sweep"]')
     ).filter((el) => ownsElement(section, el));
 
-    const candidateLeaves = Array.from(
-      section.querySelectorAll<HTMLElement>('h1, h2, [data-rv-type]')
-    ).filter((el) => ownsElement(section, el));
-    const leaves: RevealLeaf[] = [];
     const seen = new Set<HTMLElement>();
+    const claimedSubtree = new Set<HTMLElement>();
+    const leaves: RevealLeaf[] = [];
 
-    for (const el of candidateLeaves) {
-      if (seen.has(el)) continue;
-      if (el.closest('[data-rv-skip]')) continue;
-      seen.add(el);
+    const addLeaf = (el: HTMLElement, compound: boolean): void => {
+      if (seen.has(el) || claimedSubtree.has(el)) return;
+      if (el.closest('[data-rv-skip], [aria-hidden="true"], svg, [data-rv-count]')) return;
+      if (el.closest('.rv-layer, .rv-hands, .rv-slip')) return;
+      if (isHiddenByClosedDetails(el)) return;
+      if (el.matches('script, style, input, textarea, select, option')) return;
+
+      const text = (el.textContent ?? '').trim();
+      if (text.length === 0) return;
+      if (text.length === 1 && !/[a-zA-Z0-9]/.test(text)) return;
+
       const { chars, slices } = buildTextSlices(el);
-      if (chars.length === 0) continue;
+      if (chars.length === 0) return;
+
+      seen.add(el);
+      if (compound) {
+        el.querySelectorAll<HTMLElement>('*').forEach((child) => claimedSubtree.add(child));
+      }
+
       const leaf: RevealLeaf = {
         el,
         chars,
@@ -360,14 +416,90 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         nodes: slices.map((s) => s.node),
         shown: 0,
         hand: true,
-        framed: el.matches('[data-rv-frame-text]') || el.tagName === 'H1' || el.tagName === 'H2',
+        framed: shouldFrameLeaf(el, chars.length),
         resizable: el.hasAttribute('data-rv-resize')
       };
       leafSliceMap.set(leaf, slices);
       leaves.push(leaf);
-    }
+    };
+
+    // Pass 1: Compound leaves (headings & explicit [data-rv-type] that may wrap <em>/<span>)
+    section.querySelectorAll<HTMLElement>('h1, h2, h3, [data-rv-type]').forEach((el) => {
+      if (!ownsElement(section, el)) return;
+      addLeaf(el, true);
+    });
+
+    // Pass 2: Every granular leaf text element (eyebrows, paragraphs, buttons, captions, tags, metrics, links)
+    section.querySelectorAll<HTMLElement>('*').forEach((el) => {
+      if (!ownsElement(section, el)) return;
+      if (el.children.length > 0) return;
+      if (el.hasAttribute('data-rv-frame')) return;
+      addLeaf(el, false);
+    });
 
     return { section, frames, leaves, counts, highlights };
+  }
+
+  function partitionSectionUnits(section: HTMLElement): BuildUnit[] {
+    const plan = collectFullSectionPlan(section);
+    const topFrames = plan.frames.filter(
+      (f) => !plan.frames.some((other) => other !== f && other.contains(f))
+    );
+
+    const bucketFor = (el: HTMLElement): HTMLElement | null => {
+      return topFrames.find((f) => f === el || f.contains(el)) ?? null;
+    };
+
+    const buckets = new Map<HTMLElement | null, SectionPlan>();
+    const getBucket = (key: HTMLElement | null): SectionPlan => {
+      let b = buckets.get(key);
+      if (!b) {
+        b = { section, frames: [], leaves: [], counts: [], highlights: [] };
+        buckets.set(key, b);
+      }
+      return b;
+    };
+
+    plan.frames.forEach((f) => getBucket(bucketFor(f)).frames.push(f));
+    plan.leaves.forEach((l) => getBucket(bucketFor(l.el)).leaves.push(l));
+    plan.counts.forEach((c) => getBucket(bucketFor(c)).counts.push(c));
+    plan.highlights.forEach((h) => getBucket(bucketFor(h)).highlights.push(h));
+
+    const units: BuildUnit[] = [];
+    const isHero = section.hasAttribute('data-rv-hero');
+
+    const headPlan = buckets.get(null);
+    if (
+      headPlan &&
+      (headPlan.frames.length > 0 ||
+        headPlan.leaves.length > 0 ||
+        headPlan.counts.length > 0 ||
+        headPlan.highlights.length > 0)
+    ) {
+      units.push({
+        id: 'section-head',
+        section,
+        target: section,
+        isSectionHead: true,
+        isHero,
+        plan: headPlan
+      });
+    }
+
+    topFrames.forEach((frameEl, idx) => {
+      const fPlan = buckets.get(frameEl);
+      if (!fPlan) return;
+      units.push({
+        id: `frame-${idx}`,
+        section,
+        target: frameEl,
+        isSectionHead: false,
+        isHero,
+        plan: fPlan
+      });
+    });
+
+    return units;
   }
 
   function primePlan(plan: SectionPlan): void {
@@ -411,127 +543,157 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     }
   }
 
-  function buildSection(section: HTMLElement): void {
+  function drawSectionGuides(section: HTMLElement, layer: HTMLElement, baseTime: number, job: BuildJob): void {
+    if (sectionGuided.has(section)) return;
+    sectionGuided.add(section);
+
+    const container = section.querySelector<HTMLElement>('.mx-auto') ?? section;
+    const sectionRect = section.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    const cStyle = window.getComputedStyle(container);
+    const padL = parseFloat(cStyle.paddingLeft) || 16;
+    const padR = parseFloat(cStyle.paddingRight) || 16;
+    const innerLeft = containerRect.left - sectionRect.left + padL;
+    const innerRight = containerRect.right - sectionRect.left - padR;
+    const fullH = Math.max(section.offsetHeight, 120);
+
+    const guideSpecs: Array<{ x: number; y: number; vertical: boolean; span: number; delay: number }> = [
+      { x: innerLeft, y: 0, vertical: true, span: fullH, delay: 0 },
+      { x: innerRight, y: 0, vertical: true, span: fullH, delay: 140 }
+    ];
+
+    const firstHeading = Array.from(section.querySelectorAll<HTMLElement>('h1, h2')).find((el) =>
+      ownsElement(section, el)
+    );
+    if (firstHeading) {
+      const hr = firstHeading.getBoundingClientRect();
+      guideSpecs.push({
+        x: 0,
+        y: Math.max(0, hr.top - sectionRect.top),
+        vertical: false,
+        span: Math.max(section.offsetWidth, 240),
+        delay: 260
+      });
+    }
+
+    const guideHand = handPool.acquire(
+      { x: containerRect.left + padL, y: Math.max(24, sectionRect.top + 32) },
+      baseTime
+    );
+    job.hands.add(guideHand);
+
+    guideSpecs.forEach((spec) => {
+      const guideEl = document.createElement('div');
+      guideEl.className = spec.vertical ? 'rv-guide' : 'rv-guide rv-across';
+      if (spec.vertical) {
+        guideEl.style.left = `${spec.x}px`;
+        guideEl.style.top = '0px';
+        guideEl.style.height = '0px';
+      } else {
+        guideEl.style.left = '0px';
+        guideEl.style.top = `${spec.y}px`;
+        guideEl.style.width = '0px';
+      }
+      layer.append(guideEl);
+
+      const gStart = baseTime + spec.delay;
+      const gEnd = gStart + 580;
+
+      scheduler.drive(gStart, gEnd, (p) => {
+        const e = smoothEase(p);
+        if (spec.vertical) {
+          guideEl.style.height = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
+        } else {
+          guideEl.style.width = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
+        }
+        if (p >= 1) guideEl.classList.add('is-full');
+      });
+
+      scheduler.at(gEnd + 1400, () => {
+        guideEl.style.opacity = '0';
+      });
+      scheduler.at(gEnd + 1400 + MOTION_TIMING.guideFadeMs, () => {
+        guideEl.remove();
+      });
+    });
+
+    const guideAnchor: Anchor = { kind: 'element', el: container, fx: 0.04, fy: 0.08 };
+    const guideReady = handPool.moveHumanized(guideHand, guideAnchor, baseTime + 60, 20, 'cross');
+    handPool.hold(guideHand, guideReady, guideReady + 500, 'cross', true);
+  }
+
+  function buildUnit(unit: BuildUnit): void {
     if (!enabled) {
-      flushSectionVisuals(section);
+      flushPlanVisuals(unit.plan);
+      unitStates.set(unit.target, 'done');
       return;
     }
-    const state = sectionStates.get(section);
+    const state = unitStates.get(unit.target);
     if (state === 'building' || state === 'done') return;
 
-    const plan = collectPlan(section);
+    const { section, plan, isHero } = unit;
     primePlan(plan);
-    sectionStates.set(section, 'building');
+    unitStates.set(unit.target, 'building');
 
     const job = scheduler.createJob();
-    sectionJobs.set(section, job);
+    unitJobs.set(unit.target, job);
     const layer = getOrCreateLayer(section);
-    const isHero = section.hasAttribute('data-rv-hero');
 
     scheduler.withJob(job, () => {
       let baseTime = performance.now() + MOTION_TIMING.revealDelayMs;
 
       if (isHero && !introOrbitDone) {
         introOrbitDone = true;
-        const orbitAnchor = section.querySelector('[data-rv-orbit]') ?? section.querySelector('[data-rv-frame]');
+        const orbitAnchor =
+          section.querySelector('[data-rv-orbit]') ?? section.querySelector('[data-rv-frame]');
         if (orbitAnchor) {
           baseTime = handPool.spawnIntroOrbit(orbitAnchor, performance.now());
         }
       }
 
-      // 1. Vermilion snap guides along container edges + first heading top
-      const container = section.querySelector<HTMLElement>('.mx-auto') ?? section;
-      const sectionRect = section.getBoundingClientRect();
-      const containerRect = container.getBoundingClientRect();
-      const cStyle = window.getComputedStyle(container);
-      const padL = parseFloat(cStyle.paddingLeft) || 16;
-      const padR = parseFloat(cStyle.paddingRight) || 16;
-      const innerLeft = containerRect.left - sectionRect.left + padL;
-      const innerRight = containerRect.right - sectionRect.left - padR;
-      const fullH = Math.max(section.offsetHeight, 120);
-
-      const guideSpecs: Array<{ x: number; y: number; vertical: boolean; span: number; delay: number }> = [
-        { x: innerLeft, y: 0, vertical: true, span: fullH, delay: 0 },
-        { x: innerRight, y: 0, vertical: true, span: fullH, delay: 140 }
-      ];
-
-      const firstHeading = plan.leaves[0]?.el;
-      if (firstHeading) {
-        const hr = firstHeading.getBoundingClientRect();
-        guideSpecs.push({
-          x: 0,
-          y: Math.max(0, hr.top - sectionRect.top),
-          vertical: false,
-          span: Math.max(section.offsetWidth, 240),
-          delay: 280
-        });
+      if (!sectionGuided.has(section)) {
+        drawSectionGuides(section, layer, baseTime, job);
       }
 
-      const guideHand = handPool.acquire(
-        { x: containerRect.left + padL, y: Math.max(24, sectionRect.top + 32) },
-        baseTime
-      );
-      job.hands.add(guideHand);
-
-      guideSpecs.forEach((spec) => {
-        const guideEl = document.createElement('div');
-        guideEl.className = spec.vertical ? 'rv-guide' : 'rv-guide rv-across';
-        if (spec.vertical) {
-          guideEl.style.left = `${spec.x}px`;
-          guideEl.style.top = '0px';
-          guideEl.style.height = '0px';
-        } else {
-          guideEl.style.left = '0px';
-          guideEl.style.top = `${spec.y}px`;
-          guideEl.style.width = '0px';
-        }
-        layer.append(guideEl);
-
-        const gStart = baseTime + spec.delay;
-        const gEnd = gStart + 620;
-
-        scheduler.drive(gStart, gEnd, (p) => {
-          const e = smoothEase(p);
-          if (spec.vertical) {
-            guideEl.style.height = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
-          } else {
-            guideEl.style.width = `${Math.round(spec.span * Math.min(e * 1.12, 1))}px`;
+      // 1. Cascading parent -> child frame drags (proportional to element diagonal)
+      const frameEnd = new Map<HTMLElement, number>();
+      const parentReady = (el: HTMLElement): number => {
+        for (let i = plan.frames.length - 1; i >= 0; i--) {
+          const candidate = plan.frames[i];
+          if (candidate !== el && candidate.contains(el)) {
+            return frameEnd.get(candidate) ?? baseTime;
           }
-          if (p >= 1) guideEl.classList.add('is-full');
-        });
-
-        scheduler.at(gEnd + 1500, () => {
-          guideEl.style.opacity = '0';
-        });
-        scheduler.at(gEnd + 1500 + MOTION_TIMING.guideFadeMs, () => {
-          guideEl.remove();
-        });
-      });
-
-      const guideAnchor: Anchor = {
-        kind: 'element',
-        el: container,
-        fx: 0.04,
-        fy: 0.08
+        }
+        return baseTime;
       };
-      const guideReady = handPool.moveHumanized(guideHand, guideAnchor, baseTime + 80, 20, 'cross');
-      handPool.hold(guideHand, guideReady, guideReady + 540, 'cross', true);
 
-      // 2. Selection frames dragged around [data-rv-frame] elements
-      let frameCursor = baseTime + 120;
       plan.frames.forEach((frameEl, idx) => {
-        const tStart = frameCursor + idx * 280;
-        const targetPt = resolveAnchor({ kind: 'element', el: frameEl, fx: 0, fy: 0 });
-        const hand = handPool.acquire(targetPt, tStart, isHero && idx === 0 ? [guideHand] : []);
-        job.hands.add(hand);
+        const rect = frameEl.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) {
+          frameEnd.set(frameEl, baseTime);
+          scheduler.at(baseTime, () => frameEl.classList.remove('rv-hidden'));
+          return;
+        }
 
+        const tStart = parentReady(frameEl) + (parentReady(frameEl) === baseTime ? Math.min(idx * 110, 440) : 65);
         const tl: Anchor = { kind: 'element', el: frameEl, fx: 0, fy: 0 };
         const br: Anchor = { kind: 'element', el: frameEl, fx: 1, fy: 1 };
-        const arrive = handPool.moveHumanized(hand, tl, tStart, 18, 'cross');
-        const dragStart = arrive + hesitationMs() * 0.8;
-        const dragEnd = dragStart + 680;
+        const hand = handPool.acquire(resolveAnchor(tl), tStart);
+        job.hands.add(hand);
+
+        const arrive = handPool.moveHumanized(
+          hand,
+          tl,
+          tStart,
+          Math.min(rect.width, rect.height, 48),
+          'cross'
+        );
+        const dragStart = arrive + hesitationMs() * 0.6;
+        const dragDur = frameDragDuration(rect.width, rect.height);
+        const dragEnd = dragStart + dragDur;
 
         handPool.drag(hand, br, dragStart, dragEnd, 'cross', true);
+        frameEnd.set(frameEl, dragEnd);
 
         const box = createFrameElement('default');
         box.style.opacity = '0';
@@ -541,10 +703,8 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
           const e = smoothEase(p);
           const sRect = section.getBoundingClientRect();
           const eRect = frameEl.getBoundingClientRect();
-          const x = eRect.left - sRect.left;
-          const y = eRect.top - sRect.top;
           box.style.opacity = '1';
-          positionBox(box, x, y, eRect.width * e, eRect.height * e);
+          positionBox(box, eRect.left - sRect.left, eRect.top - sRect.top, eRect.width * e, eRect.height * e);
         });
 
         scheduler.at(dragEnd, () => {
@@ -558,49 +718,60 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         });
       });
 
-      // 3. Typing leaves + live selection box + optional contention clash + resize drag
-      let leafCursor = baseTime + (isHero ? 160 : 240);
-      let maxFinish = baseTime + 1100;
+      let maxFinish = Math.max(baseTime + 900, ...frameEnd.values());
 
-      plan.leaves.forEach((leaf, idx) => {
-        const allowTypo = isHero && idx === 0 && leaf.chars.length > 24;
-        const maxMs = isHero && idx === 0 ? 2600 : MOTION_TIMING.plainMaxMs;
+      // 2. Granular leaf-by-leaf typing waiting cleanly for its owning parent frame
+      const bucketCounts = new Map<number, number>();
+      plan.leaves.forEach((leaf) => {
+        const anchorReady = parentReady(leaf.el);
+        const ordinal = bucketCounts.get(anchorReady) ?? 0;
+        bucketCounts.set(anchorReady, ordinal + 1);
+
+        const isMainHeroTitle = isHero && leaf.el.tagName === 'H1';
+        const allowTypo = isMainHeroTitle && leaf.chars.length > 24;
+        const maxMs = isMainHeroTitle ? 2500 : MOTION_TIMING.plainMaxMs;
         const steps = buildTypingSchedule(
           leaf.chars,
-          idx === 0 ? MOTION_TIMING.charDelayMs : MOTION_TIMING.plainCharMs,
+          isMainHeroTitle ? MOTION_TIMING.charDelayMs : MOTION_TIMING.plainCharMs,
           allowTypo,
           maxMs
         );
-        const typeStart = leafCursor + idx * MOTION_TIMING.plainStaggerMs;
+        const stagger = Math.min(ordinal * MOTION_TIMING.plainStaggerMs, MOTION_TIMING.plainStaggerCapMs);
+        const typeStart = anchorReady + 60 + stagger;
         const totalTypeMs = steps.at(-1)?.t ?? MOTION_TIMING.plainMinMs;
 
-        const leadPt = resolveAnchor({ kind: 'element', el: leaf.el, fx: 0, fy: 0.45 });
-        const hand = handPool.acquire(leadPt, typeStart);
-        job.hands.add(hand);
+        const rect = leaf.el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) {
+          scheduler.at(typeStart, () => revealLeafFinal(leaf));
+          return;
+        }
 
         const textStartAnchor: Anchor = { kind: 'element', el: leaf.el, fx: 0, fy: 0.45 };
+        const hand = handPool.acquire(resolveAnchor(textStartAnchor), typeStart);
+        job.hands.add(hand);
+
         const arrive = handPool.moveHumanized(hand, textStartAnchor, typeStart, 22, 'ibeam');
         const actualStart = Math.max(arrive, typeStart);
         const actualEnd = actualStart + totalTypeMs;
         handPool.hold(hand, actualStart, actualEnd, 'ibeam', true);
 
-        // Hero contention clash effect: second collaborator briefly grabs the same box
+        // Hero contention clash effect on main H1
         let clashEl: HTMLDivElement | null = null;
-        if (isHero && idx === 0) {
+        if (isMainHeroTitle) {
           const rivalHand = handPool.acquire(
-            resolveAnchor({ kind: 'element', el: leaf.el, fx: 0.85, fy: 0.25 }),
-            actualStart + 620,
+            resolveAnchor({ kind: 'element', el: leaf.el, fx: 0.86, fy: 0.24 }),
+            actualStart + 580,
             [hand]
           );
           job.hands.add(rivalHand);
           const rivalArr = handPool.moveHumanized(
             rivalHand,
             { kind: 'element', el: leaf.el, fx: 0.92, fy: 0.22 },
-            actualStart + 660,
+            actualStart + 620,
             18,
             'arrow'
           );
-          handPool.hold(rivalHand, rivalArr, rivalArr + 520, 'arrow', true);
+          handPool.hold(rivalHand, rivalArr, rivalArr + 500, 'arrow', true);
 
           clashEl = createFrameElement('clash');
           clashEl.style.opacity = '0';
@@ -613,7 +784,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
             positionBox(clashEl, r.left - sRect.left - 6, r.top - sRect.top - 4, r.width + 12, r.height + 8);
             clashEl.style.opacity = '1';
           });
-          scheduler.at(rivalArr + 620, () => {
+          scheduler.at(rivalArr + 600, () => {
             clashEl?.remove();
           });
         }
@@ -639,7 +810,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
             const sRect = section.getBoundingClientRect();
             const r = leaf.el.getBoundingClientRect();
             textFrame.style.opacity = '1';
-            positionBox(textFrame, r.left - sRect.left - 4, r.top - sRect.top - 3, r.width + 8, r.height + 6);
+            positionBox(textFrame, r.left - sRect.left - 3, r.top - sRect.top - 2, r.width + 6, r.height + 4);
           }
         });
 
@@ -655,7 +826,7 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
 
         let leafDoneAt = actualEnd;
         if (leaf.resizable) {
-          const resizeStart = actualEnd + 180;
+          const resizeStart = actualEnd + 160;
           const resizeEnd = resizeStart + MOTION_TIMING.resizeMs;
           const brAnchor: Anchor = { kind: 'element', el: leaf.el, fx: 1, fy: 1 };
           handPool.drag(hand, brAnchor, resizeStart, resizeEnd, 'resize', true);
@@ -669,45 +840,45 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
             if (textFrame) {
               const sRect = section.getBoundingClientRect();
               const r = leaf.el.getBoundingClientRect();
-              positionBox(textFrame, r.left - sRect.left - 4, r.top - sRect.top - 3, r.width + 8, r.height + 6);
+              positionBox(textFrame, r.left - sRect.left - 3, r.top - sRect.top - 2, r.width + 6, r.height + 4);
             }
           });
           leafDoneAt = resizeEnd;
         }
 
-        scheduler.at(leafDoneAt + 280, () => {
+        scheduler.at(leafDoneAt + 240, () => {
           textFrame?.classList.add('rv-leaving');
         });
-        scheduler.at(leafDoneAt + 280 + MOTION_TIMING.textFrameFadeMs, () => {
+        scheduler.at(leafDoneAt + 240 + MOTION_TIMING.textFrameFadeMs, () => {
           textFrame?.remove();
         });
 
-        maxFinish = Math.max(maxFinish, leafDoneAt + 420);
-        leafCursor = Math.min(leafCursor + 260, baseTime + MOTION_TIMING.plainStaggerCapMs);
+        maxFinish = Math.max(maxFinish, leafDoneAt + 340);
       });
 
-      // 4. Count-up numbers
+      // 3. Count-up numbers
       plan.counts.forEach((countEl, idx) => {
         const target = Number(countEl.dataset.rvTarget ?? '0');
         const template = countEl.dataset.rvFormat ?? '0';
         const prefix = countEl.dataset.rvPrefix ?? '';
         const suffix = countEl.dataset.rvSuffix ?? '';
         if (Number.isNaN(target)) return;
-        const t0 = baseTime + 180 + idx * 120;
+        const t0 = parentReady(countEl) + 140 + idx * 120;
         const t1 = t0 + MOTION_TIMING.countMs;
         scheduler.drive(t0, t1, (p) => {
           const e = smoothEase(p);
-          const value = target * e;
-          countEl.textContent = `${prefix}${formatCountValue(p >= 1 ? target : value, template)}${suffix}`;
+          countEl.textContent = `${prefix}${formatCountValue(p >= 1 ? target : target * e, template)}${suffix}`;
         });
         maxFinish = Math.max(maxFinish, t1);
       });
 
-      // 5. Highlight sweeps (start right after containing leaf finishes typing)
+      // 4. Highlight sweeps (after leaf finishes typing)
       plan.highlights.forEach((hl, idx) => {
         const delay = Math.min(idx * MOTION_TIMING.highlightStaggerMs, MOTION_TIMING.highlightCapMs);
-        const insideLeaf = Boolean(hl.closest('h1, h2, [data-rv-type]'));
-        const t0 = insideLeaf ? Math.max(baseTime + 260, maxFinish - 360) + delay : baseTime + 260 + delay;
+        const insideLeaf = Boolean(hl.closest('h1, h2, h3, [data-rv-type]'));
+        const t0 = insideLeaf
+          ? Math.max(baseTime + 260, maxFinish - 380) + delay
+          : parentReady(hl) + 220 + delay;
         scheduler.at(t0, () => {
           hl.classList.remove('rv-unlit');
           hl.classList.add('rv-lit');
@@ -715,13 +886,13 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
         maxFinish = Math.max(maxFinish, t0 + MOTION_TIMING.highlightSweepMs);
       });
 
-      // 6. Complete section cleanly
+      // 5. Finalize unit
       scheduler.at(maxFinish, () => {
         plan.leaves.forEach(revealLeafFinal);
-        sectionStates.set(section, 'done');
-        sectionJobs.delete(section);
+        unitStates.set(unit.target, 'done');
+        unitJobs.delete(unit.target);
 
-        const allDone = observedSections.every((sec) => sectionStates.get(sec) === 'done');
+        const allDone = observedTargets.every((el) => unitStates.get(el) === 'done');
         if (allDone && !pointerOrbitTriggered) {
           pointerOrbitTriggered = true;
           handPool.tryStartPointerOrbit(performance.now());
@@ -734,14 +905,15 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
   }
 
   function flushAll(): void {
-    for (const [section, job] of [...sectionJobs.entries()]) {
+    for (const [target, job] of [...unitJobs.entries()]) {
       scheduler.flushJob(job);
-      sectionJobs.delete(section);
-      flushSectionVisuals(section);
+      unitJobs.delete(target);
+      const unit = unitMap.get(target);
+      if (unit) flushPlanVisuals(unit.plan);
+      unitStates.set(target, 'done');
     }
-    for (const section of observedSections) {
-      flushSectionVisuals(section);
-    }
+    observedSections.forEach(flushSectionVisuals);
+    observedTargets.forEach((t) => unitStates.set(t, 'done'));
     document.querySelectorAll('.rv-slip').forEach((el) => el.remove());
     if (untypedHighlight) {
       for (const r of activeRanges) untypedHighlight.delete(r);
@@ -762,9 +934,20 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     observedRoot = root;
     disconnectObserver();
     observedSections = Array.from(root.querySelectorAll<HTMLElement>('[data-rv-section]'));
+    unitMap.clear();
+    observedTargets = [];
+
+    observedSections.forEach((section) => {
+      const units = partitionSectionUnits(section);
+      units.forEach((unit) => {
+        unitMap.set(unit.target, unit);
+        observedTargets.push(unit.target);
+      });
+    });
 
     if (!enabled) {
       observedSections.forEach(flushSectionVisuals);
+      observedTargets.forEach((t) => unitStates.set(t, 'done'));
       emitStatus();
       return;
     }
@@ -772,48 +955,50 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     waitFonts().then(() => {
       if (!enabled || observedRoot !== root) return;
 
-      // Trigger strictly once a section enters at least 18% up from the bottom edge
       buildObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            const section = entry.target as HTMLElement;
-            buildObserver?.unobserve(section);
-            buildSection(section);
+            const target = entry.target as HTMLElement;
+            const unit = unitMap.get(target);
+            buildObserver?.unobserve(target);
+            if (unit) buildUnit(unit);
           }
         },
-        { rootMargin: '0px 0px -18% 0px', threshold: 0 }
+        { rootMargin: '0px 0px -12% 0px', threshold: 0 }
       );
 
-      // Flush only when a still-building section leaves the actual viewport completely
       flushObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
             if (entry.isIntersecting) continue;
-            const section = entry.target as HTMLElement;
-            if (sectionStates.get(section) === 'building' && isFullyOutOfView(section)) {
-              const job = sectionJobs.get(section);
+            const target = entry.target as HTMLElement;
+            if (unitStates.get(target) === 'building' && isFullyOutOfView(target)) {
+              const job = unitJobs.get(target);
               if (job) {
                 scheduler.flushJob(job);
-                sectionJobs.delete(section);
+                unitJobs.delete(target);
               }
-              flushSectionVisuals(section);
-              flushObserver?.unobserve(section);
+              const unit = unitMap.get(target);
+              if (unit) flushPlanVisuals(unit.plan);
+              unitStates.set(target, 'done');
+              flushObserver?.unobserve(target);
             }
           }
         },
         { rootMargin: '40px 0px 40px 0px', threshold: 0 }
       );
 
-      for (const section of observedSections) {
-        const state = sectionStates.get(section);
-        if (state === 'done') continue;
-        if (isClearlyInViewport(section)) {
-          buildSection(section);
-          flushObserver.observe(section);
+      for (const target of observedTargets) {
+        if (unitStates.get(target) === 'done') continue;
+        const unit = unitMap.get(target);
+        if (!unit) continue;
+        if (isClearlyInViewport(target)) {
+          buildUnit(unit);
+          flushObserver.observe(target);
         } else {
-          buildObserver.observe(section);
-          flushObserver.observe(section);
+          buildObserver.observe(target);
+          flushObserver.observe(target);
         }
       }
     });
@@ -825,15 +1010,14 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
     pointerOrbitTriggered = false;
     scheduler.clear();
     handPool.reset();
+    document.querySelectorAll('.rv-slip').forEach((el) => el.remove());
     for (const r of activeRanges) {
       untypedHighlight?.delete(r);
     }
     activeRanges.clear();
-    sectionJobs.clear();
-    observedSections.forEach((sec) => {
-      clearSectionOverlays(sec);
-      sectionStates.delete(sec);
-    });
+    unitJobs.clear();
+    unitStates.clear();
+    observedSections.forEach(clearSectionOverlays);
     observe(root);
     emitStatus();
   }
@@ -875,6 +1059,8 @@ export function createChoreographer(options: ChoreographerOptions): Choreographe
       highlightRegistry.delete('rv-untyped');
     }
     observedSections = [];
+    observedTargets = [];
+    unitMap.clear();
     observedRoot = null;
   }
 

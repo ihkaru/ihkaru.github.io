@@ -43,9 +43,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-6 space-y-4">
             <div class="flex flex-wrap items-center gap-3">
-              <Badge variant="emerald">
-                {locale === 'id' ? 'Live & Bisa Dicoba' : 'Live & Interactive'}
-              </Badge>
+              <div data-rv-frame>
+                <Badge variant="emerald">
+                  {locale === 'id' ? 'Live & Bisa Dicoba' : 'Live & Interactive'}
+                </Badge>
+              </div>
               <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
                 {liveProject.metrics[0]?.value}
               </span>
@@ -70,6 +72,7 @@
             <div class="flex flex-wrap items-center gap-3 pt-2">
               {#if liveProject.liveUrl}
                 <a
+                  data-rv-frame
                   href={liveProject.liveUrl}
                   target={liveProject.liveUrl.startsWith('https://ihkaru.github.io/tools/') ? undefined : '_blank'}
                   rel={liveProject.liveUrl.startsWith('https://ihkaru.github.io/tools/') ? undefined : 'noopener noreferrer'}
@@ -81,6 +84,7 @@
               {/if}
 
               <button
+                data-rv-frame
                 type="button"
                 onclick={() => onOpenModal(liveProject)}
                 class="inline-flex items-center rounded-md border border-[#c7bfb0] bg-[#f4f0e8] px-4 py-2.5 font-mono text-xs font-medium text-[#161513] hover:border-[#1b4332] dark:border-[#332f2a] dark:bg-[#121110] dark:text-[#f4f0e8] transition-colors min-h-[44px]"
@@ -90,7 +94,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div data-rv-frame class="lg:col-span-6">
             <AppVisualPreview project={liveProject} {locale} isModal={false} />
           </div>
         </div>
@@ -118,7 +122,7 @@
                 </p>
               </div>
 
-              <AppVisualPreview {project} {locale} isModal={false} />
+              <div data-rv-frame><AppVisualPreview {project} {locale} isModal={false} /></div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#e2dcd0] dark:border-[#26231f]">
@@ -131,6 +135,7 @@
               </button>
 
               <a
+                data-rv-frame
                 href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya ingin tanya soal sistem "${project.title.id}".`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -162,12 +167,12 @@
 
       <div class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
         {#each plannedDemos as item, idx (item.id)}
-          <div class="py-5 sm:py-6 space-y-3">
+          <div data-rv-frame class="py-5 sm:py-6 space-y-3">
             <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
               <div class="space-y-2 max-w-2xl">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <span class="font-mono text-xs text-[#9a3412] dark:text-[#d97757]">0{idx + 1}</span>
-                  <Badge variant="amber">{item.statusLabel[locale]}</Badge>
+                  <div data-rv-frame><Badge variant="amber">{item.statusLabel[locale]}</Badge></div>
                   <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e] break-words [overflow-wrap:anywhere]">
                     {item.targetPath}
                   </span>
@@ -184,6 +189,7 @@
 
               <div class="shrink-0">
                 <a
+                  data-rv-frame
                   href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya tertarik jadi contoh bisnis / pilot untuk "${item.title.id}".`)}`}
                   target="_blank"
                   rel="noopener noreferrer"

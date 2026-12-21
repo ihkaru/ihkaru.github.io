@@ -29,9 +29,9 @@
           </h2>
         </div>
 
-        <ol data-rv-frame class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+        <ol class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
           {#each workflowSteps as item (item.step)}
-            <li class="py-4 flex items-start gap-4">
+            <li data-rv-frame class="py-4 flex items-start gap-4">
               <span class="font-mono text-xs font-semibold text-[#9a3412] dark:text-[#d97757] shrink-0 pt-1">
                 {item.step}
               </span>
@@ -59,10 +59,10 @@
           </h2>
         </div>
 
-        <div data-rv-frame class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+        <div class="divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
           {#each faqItems as faq (faq.id)}
             {@const isOpen = openFaqId === faq.id}
-            <div>
+            <div data-rv-frame>
               <button
                 type="button"
                 aria-expanded={isOpen}

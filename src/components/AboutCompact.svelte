@@ -35,6 +35,7 @@
 
         <div class="pt-1">
           <button
+            data-rv-frame
             type="button"
             onclick={onOpenEngineering}
             class="inline-flex items-center rounded-md border border-[#c7bfb0] bg-[#faf8f3] px-4 py-2.5 text-xs font-mono font-medium text-[#161513] hover:border-[#1b4332] hover:text-[#1b4332] dark:border-[#332f2a] dark:bg-[#1a1816] dark:text-[#f4f0e8] dark:hover:border-[#d97757] min-h-[44px]"
@@ -46,8 +47,9 @@
         </div>
       </div>
 
-      <div data-rv-frame class="lg:col-span-5 divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
+      <div class="lg:col-span-5 divide-y divide-[#d6cfc2] border-y border-[#d6cfc2] dark:divide-[#2e2a26] dark:border-[#2e2a26]">
         <a
+          data-rv-frame
           href="https://wa.me/6289625345646"
           target="_blank"
           rel="noopener noreferrer"
@@ -61,6 +63,7 @@
         </a>
 
         <a
+          data-rv-frame
           href="mailto:ihza2karunia@gmail.com"
           class="flex items-center justify-between gap-2 py-3.5 text-sm font-medium text-[#161513] hover:text-[#1b4332] dark:text-[#f4f0e8] dark:hover:text-[#d97757] min-h-[44px]"
         >
@@ -72,6 +75,7 @@
         </a>
 
         <a
+          data-rv-frame
           href="https://www.linkedin.com/in/ihza-fikri-zaki-karunia-89463519b"
           target="_blank"
           rel="noopener noreferrer"
@@ -85,6 +89,7 @@
         </a>
 
         <a
+          data-rv-frame
           href="https://github.com/ihkaru"
           target="_blank"
           rel="noopener noreferrer"

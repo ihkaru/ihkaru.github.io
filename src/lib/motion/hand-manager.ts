@@ -159,7 +159,7 @@ export class HandPool {
   }
 
   public idealCapacity(): number {
-    return Math.round(Math.min(Math.max((window.innerWidth * window.innerHeight) / 110000, 4), 11));
+    return Math.round(Math.min(Math.max((window.innerWidth * window.innerHeight) / 110000, 4), 14));
   }
 
   public acquire(target: Point, earliestAt: number, exclude: HandActor[] = []): HandActor {
@@ -181,8 +181,16 @@ export class HandPool {
     }
 
     const cap = this.idealCapacity();
+    const hardCap = cap + MOTION_TIMING.extraHands + 6;
+    const overdue = best ? bestTime - Math.max(now, earliestAt) > 950 : true;
     const spawnPenalty =
-      this.active.length < cap ? 110 : this.active.length < cap + MOTION_TIMING.extraHands ? MOTION_TIMING.spawnGraceMs : Infinity;
+      this.active.length < cap
+        ? 110
+        : this.active.length < cap + MOTION_TIMING.extraHands
+          ? MOTION_TIMING.spawnGraceMs
+          : overdue && this.active.length < hardCap
+            ? 80
+            : Infinity;
 
     if (spawnPenalty < Infinity) {
       const edge = nearestViewportEdge(target, window.innerWidth, window.innerHeight);

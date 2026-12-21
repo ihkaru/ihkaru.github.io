@@ -53,7 +53,7 @@
               <span class="font-mono text-xs text-[#524d46] dark:text-[#a8a29e]">
                 01.{idx + 1}
               </span>
-              <Badge variant="emerald">{pkg.price[locale]}</Badge>
+              <div data-rv-frame><Badge variant="emerald">{pkg.price[locale]}</Badge></div>
             </div>
 
             <div class="space-y-2">
@@ -78,6 +78,7 @@
           <div class="space-y-2.5 pt-2">
             {#each pkg.proofProjectIds as pid, pIdx}
               <button
+                data-rv-frame
                 type="button"
                 onclick={() => openProof(pid)}
                 class="w-full inline-flex items-center justify-center rounded-md border border-[#c7bfb0] bg-[#faf8f3] px-3.5 py-2.5 font-mono text-xs font-medium text-[#161513] hover:border-[#1b4332] hover:text-[#1b4332] dark:border-[#332f2a] dark:bg-[#1a1816] dark:text-[#f4f0e8] dark:hover:border-[#d97757] transition-colors min-h-[44px]"
@@ -87,6 +88,7 @@
             {/each}
 
             <a
+              data-rv-frame
               href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya tertarik diskusi paket "${pkg.title.id}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -134,6 +136,7 @@
           <div class="lg:col-span-5 flex flex-col gap-2.5 lg:pt-2">
             {#each customPackage.proofProjectIds as pid, idx}
               <button
+                data-rv-frame
                 type="button"
                 onclick={() => openProof(pid)}
                 class="w-full inline-flex items-center justify-center rounded-md border border-[#3d3731] bg-[#211e1b] px-4 py-2.5 font-mono text-xs font-medium text-[#f4f0e8] hover:border-[#d97757] transition-colors min-h-[44px]"
@@ -143,6 +146,7 @@
             {/each}
 
             <a
+              data-rv-frame
               href={`https://wa.me/6289625345646?text=${encodeURIComponent(`Halo Ihza, saya ingin konsultasi kebutuhan custom "${customPackage.title.id}".`)}`}
               target="_blank"
               rel="noopener noreferrer"
